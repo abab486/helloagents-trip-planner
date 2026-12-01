@@ -102,6 +102,8 @@ done
 | 现象 | 原因 | 处理 |
 |---|---|---|
 | 页面打开但请求 502 | api 没起来 / 还在 healthcheck | `docker compose logs api`，常见是 `LLM_API_KEY` 为空只影响生成，不影响 502；502 多为容器崩溃 |
+| **改了 `.env` 但不生效** | 环境变量在**容器创建时**注入，`restart` 只是重启进程 | 必须 `docker compose up -d <service>` 重建容器；改完用 `grep` 确认文件真的写进去了 |
+| 生成返回 401 `api key ... is invalid` | `.env` 里还是模板值 `sk-replace-me`；`/health` 只检查「非空」所以会误报 `llm_configured: true` | 换成真 key 后 `up -d api` |
 | 构建卡在 `pip install` | 网络慢或 PyPI 不通 | 换源：在 `backend/Dockerfile` 的 pip install 前加 `-i https://pypi.tuna.tsinghua.edu.cn/simple` |
 | 构建 OOM（1G 内存的 VM） | npm build + pip 同时吃内存 | 给 VM 加到 2G，或先 `docker compose build api` 再 `build web` 分开构建 |
 | `Access denied for user 'root'` | 改过 `.env` 里的密码但 mysql 数据卷已初始化 | 密码只在首次初始化生效：`docker compose down -v` 后重来（**会删数据**） |
@@ -130,3 +132,32 @@ docker compose build api && docker compose up -d api    # 只重建后端
 | 限流 | 3/min | 2–5/min + 供应商侧日预算上限 |
 
 staging 与生产共用同一份 `docker-compose.yml`，靠 `.env` 区分，**不需要维护第二份 compose 文件**。
+
+---
+
+## 9. 完成情况（2026-12-01 已验证）
+
+VM：VirtualBox NAT（`10.0.2.15`），NAT 端口转发 `18080 → web`、`2222 → ssh`；Windows 用 `http://127.0.0.1:18080` 访问。
+
+| 检查 | 结果 |
+|---|---|
+| `docker compose ps` | api/mysql/redis 全部 healthy，web 监听 `0.0.0.0:18080` |
+| `GET /health`（Windows 经转发） | 200，22ms，`cache=redis`，`graph_nodes=5` |
+| 首页 | 正常返回前端产物 |
+| 真实生成（2 天 800 元） | 200，`total=625`、`over=0`、`degraded=false`，`plan` 节点 14.6s |
+| 同参数重放 | `cached=true`，`trip_id` 复用（Redis 计划缓存生效） |
+| 限流 | 同分钟第 4 次起 429（`RATE_LIMIT_PER_MINUTE=3`） |
+
+**两个已知观察**：
+
+1. 计划缓存命中的请求**仍然计入限流配额**。这是设计上的取舍（防刷优先），但公网 Demo 的 `3/min` 会显得很紧，D13 调参时要留意；想放宽可以给缓存命中单独放行，但要先想清楚刷缓存的成本。
+2. 生成结果里能看到 `镇江菜馆(示例)`、`西津渡茶楼(示例)` —— 正是 D2 要替换的占位数据。staging 现在就是「数据可信度」最直观的证据面。
+
+## 10. 一键自查
+
+```bash
+bash scripts/staging_check.sh           # 不花钱：健康 / 首页 / nginx 反代
+bash scripts/staging_check.sh --full    # 额外真实生成一次，并校验预算恒等式
+```
+
+退出码非 0 表示有失败项，可直接用在部署后自检或 CI。
