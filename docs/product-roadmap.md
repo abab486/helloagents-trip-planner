@@ -108,18 +108,19 @@
 
 **目标**：把「上线」这件事从第 12 天才验证，提前到第 0 天就有环境，之后每天都能在真实部署上自测。
 
-**我会做**
-1. 写 `docker-compose.staging.yml`（复用现有 compose，端口改 `18080`，MySQL/Redis 用 compose 内实例，避免和你 VM 上已有实例抢 3306/6379）
-2. 给你 3 条命令：`git clone/pull` → `docker compose -f docker-compose.staging.yml up -d --build` → `curl http://<VM>:18080/health`
-3. 确认这台 Windows 能打开 `http://<VM>:18080`
+**我会做**（已完成，见 `docs/sprint-v1/D0-staging.md`）
+1. 不新建第二份 compose：把 `docker-compose.yml` 的端口和 CORS 参数化（`WEB_BIND`/`WEB_PORT`/`API_BIND`/`API_PORT`/`CORS_ORIGINS`），默认值保持现在行为不变；staging 只靠 `.env` 区分
+2. 补 `frontend` 镜像的高德 JS Key 构建参数（留空则地图自动降级，不影响文字行程）
+3. 给一份 `.env.staging.example` + 逐条验收命令 + 常见故障对照表
 
 **你要做的**
-- `hostname -I` 把 VM IP 发我；确认 18080 没被占用
-- 执行那 3 条命令，把输出贴回（首次构建约 3–6 分钟）
+- 按 `D0-staging.md` 第 2 节把代码放到 VM（推分支后 clone，或 `git archive` 打包 scp）
+- `cp .env.staging.example .env`，改三项：`LLM_API_KEY`、`MYSQL_ROOT_PASSWORD`、`CORS_ORIGINS`
+- `docker compose up -d --build`，把 `docker compose ps` 和 `/health` 输出贴回（**首次构建 5–15 分钟**）
 
-**兜底**：如果 VM 不方便（NAT 不可达 / 没开），**不阻塞 D1**，退化为「本机 MySQL + `npm run dev` 联调」，D12 恢复首次构建验证，D13 风险相应变高。
+**兜底**：如果 VM 不可达（NAT / 没开），不阻塞 D1–D2，退化为「本机 MySQL + `npm run dev` 联调」，D12 恢复首次构建验证，D13 风险相应变高。
 
-**你评审**：只要看到 `/health` 返回 `{"status":"healthy"...}` 即可。
+**你评审**：只要看到 `/health` 返回 `{"status":"healthy"...}`、浏览器能打开 `http://<VM_IP>:18080` 即可。
 
 ---
 
@@ -152,7 +153,9 @@ F:\agent\env313\Scripts\python.exe -m pytest -q
 
 ---
 
-### D2 · 12-03 周四 · 数据可信化（二）：把 13 条「示例」换成真东西 〔核心〕
+### D2 · 12-03 周四 · 数据可信化（二）：把占位与待定条目换成真东西 〔核心〕
+
+> **2026-12-01 已确认口径**：H002/H005/H006/H009 **全部替换**（不留「换名换坐标」分支）；A015 区县保留「镇江新区」；R004 名称不带分店后缀；`demo-trip.json` 允许暂时不一致，D12 重刷。
 
 **交付物**
 - 10 条占位（3 酒店 + 7 餐厅）+ 4 家高德查无此店的酒店（H002/H005/H006/H009）→ 高德真实 POI（名称、地址、坐标、区县、人均、营业时间、POI id）

@@ -42,15 +42,16 @@ services:
       DB_USER: root
       DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-trip_pass}
       DB_NAME: trip_agent
-      CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080,http://localhost:5173}
     depends_on:
       mysql:
         condition: service_healthy
       redis:
         condition: service_healthy
     ports:
-      # Bind to localhost; put Caddy/Cloudflare Tunnel in front for public access.
-      - "127.0.0.1:8000:8000"
+      # 默认只绑本机，供 Caddy / Cloudflare Tunnel 反代；
+      # staging 想让局域网直接访问就设 API_BIND=0.0.0.0（见 .env.staging.example）
+      - "${API_BIND:-127.0.0.1}:${API_PORT:-8000}:8000"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
       interval: 10s
@@ -64,10 +65,14 @@ services:
       context: ./frontend
       args:
         VITE_API_BASE_URL: /
+        # 高德 JS Key 是编译期注入的；留空则地图模块自动降级，不影响文字行程
+        VITE_AMAP_WEB_JS_KEY: ${VITE_AMAP_WEB_JS_KEY:-}
+        VITE_AMAP_SECURITY_JS_CODE: ${VITE_AMAP_SECURITY_JS_CODE:-}
     depends_on:
       - api
     ports:
-      - "127.0.0.1:8080:80"
+      # staging 走 0.0.0.0:18080，方便从 Windows 浏览器直接打开
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
     restart: unless-stopped
 
 volumes:
