@@ -1,0 +1,3246 @@
+{
+  "generated_at": "2026-12-01T15:40:01",
+  "city": "镇江",
+  "city_code": "321100",
+  "endpoint": "https://restapi.amap.com/v3/place/text",
+  "match_threshold": 55.0,
+  "review_threshold": 40.0,
+  "entries": [
+    {
+      "kind": "attraction",
+      "id": "A001",
+      "csv_name": "金山寺",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.417,
+        32.224
+      ],
+      "queries": [
+        "金山寺"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFH6P9L9",
+        "name": "金山寺",
+        "adname": "润州区",
+        "address": "金山路62号金山公园内",
+        "business_area": "金山公园",
+        "typecode": "110205|110202",
+        "location": [
+          119.415147,
+          32.215473
+        ],
+        "tel": "0511-85516700",
+        "cost": [],
+        "rating": "4.8",
+        "open_time": "周一至周日 08:00-17:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 964,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 88.8
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFH6P9L9",
+          "name": "金山寺",
+          "adname": "润州区",
+          "address": "金山路62号金山公园内",
+          "business_area": "金山公园",
+          "typecode": "110205|110202",
+          "location": [
+            119.415147,
+            32.215473
+          ],
+          "tel": "0511-85516700",
+          "cost": [],
+          "rating": "4.8",
+          "open_time": "周一至周日 08:00-17:00"
+        },
+        {
+          "poi_id": "B01FF00718",
+          "name": "金山公园",
+          "adname": "润州区",
+          "address": "金山路62号",
+          "business_area": "金山宝地商务公馆",
+          "typecode": "110202",
+          "location": [
+            119.41413,
+            32.215409
+          ],
+          "tel": "0511-85512992",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": "周一至周日 08:00-18:00"
+        },
+        {
+          "poi_id": "B0FFH0BNS1",
+          "name": "金山寺-三山风景名胜区",
+          "adname": "润州区",
+          "address": "金山寺内(东侧)",
+          "business_area": "金山公园",
+          "typecode": "110000",
+          "location": [
+            119.416215,
+            32.215435
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": "周一至周日 08:00-18:00"
+        },
+        {
+          "poi_id": "B0FFIZOVVI",
+          "name": "金山寺-念佛堂",
+          "adname": "润州区",
+          "address": "金山寺(东南角)",
+          "business_area": "金山宝地商务公馆",
+          "typecode": "110200",
+          "location": [
+            119.415675,
+            32.215075
+          ],
+          "tel": "0511-85512992",
+          "cost": [],
+          "rating": "3.3",
+          "open_time": "周一至周日 08:00-17:00"
+        },
+        {
+          "poi_id": "B0FFF4T1KL",
+          "name": "金山公园-大雄宝殿",
+          "adname": "润州区",
+          "address": "金山寺",
+          "business_area": "金山宝地商务公馆",
+          "typecode": "110205",
+          "location": [
+            119.415822,
+            32.215387
+          ],
+          "tel": "0511-85512992",
+          "cost": [],
+          "rating": "3.6",
+          "open_time": "周一至周日 08:00-17:00"
+        }
+      ],
+      "filtered_out": 2
+    },
+    {
+      "kind": "attraction",
+      "id": "A002",
+      "csv_name": "西津渡古街",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.438,
+        32.216
+      ],
+      "queries": [
+        "西津渡古街"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF01RIP",
+        "name": "西津渡古街",
+        "adname": "润州区",
+        "address": "西津渡街9号",
+        "business_area": "西津渡",
+        "typecode": "110203",
+        "location": [
+          119.43107,
+          32.214537
+        ],
+        "tel": "0511-85288777;0511-88119809",
+        "cost": [],
+        "rating": "4.8",
+        "open_time": "周一至周四,周日 10:00-21:00；周五至周六 10:00-22:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 672,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 89.2
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF01RIP",
+          "name": "西津渡古街",
+          "adname": "润州区",
+          "address": "西津渡街9号",
+          "business_area": "西津渡",
+          "typecode": "110203",
+          "location": [
+            119.43107,
+            32.214537
+          ],
+          "tel": "0511-85288777;0511-88119809",
+          "cost": [],
+          "rating": "4.8",
+          "open_time": "周一至周四,周日 10:00-21:00；周五至周六 10:00-22:00"
+        },
+        {
+          "poi_id": "B0FFGXA8PY",
+          "name": "西津渡古街-西津古渡",
+          "adname": "润州区",
+          "address": "西津渡街9号西津渡古街内(西侧)",
+          "business_area": "西津渡",
+          "typecode": "110200",
+          "location": [
+            119.43037,
+            32.214311
+          ],
+          "tel": "0511-85288555",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B01FF0P4GB",
+          "name": "西津渡古街-金陵渡",
+          "adname": "润州区",
+          "address": "西津渡街西津渡历史文化街区",
+          "business_area": "西津渡",
+          "typecode": "110000",
+          "location": [
+            119.43051,
+            32.21435
+          ],
+          "tel": "0511-85288555",
+          "cost": [],
+          "rating": "3.4",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B0L22S0GF1",
+          "name": "西津渡",
+          "adname": "润州区",
+          "address": "西津渡古街与西津渡街交叉口东北20米",
+          "business_area": "西津渡",
+          "typecode": "110202",
+          "location": [
+            119.430332,
+            32.215682
+          ],
+          "tel": "0511-85288555",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B01FF01RLU",
+          "name": "西津渡古街-蒜山游园",
+          "adname": "润州区",
+          "address": "西津渡街9号西津渡古街(西北角)",
+          "business_area": "西津渡",
+          "typecode": "110000",
+          "location": [
+            119.429302,
+            32.215375
+          ],
+          "tel": "0511-85288555",
+          "cost": [],
+          "rating": "3.8",
+          "open_time": "周一至周日 00:00-24:00"
+        }
+      ],
+      "filtered_out": 5
+    },
+    {
+      "kind": "attraction",
+      "id": "A003",
+      "csv_name": "昭关石塔",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.4382,
+        32.2165
+      ],
+      "queries": [
+        "昭关石塔"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFHCO129",
+        "name": "昭关石塔",
+        "adname": "润州区",
+        "address": "利商街与西津渡街交叉口东南100米",
+        "business_area": "西津渡",
+        "typecode": "110000",
+        "location": [
+          119.43108,
+          32.214578
+        ],
+        "tel": "0511-85288555",
+        "cost": [],
+        "rating": "4.3",
+        "open_time": "周一至周日 00:00-24:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 703,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 89.1
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFHCO129",
+          "name": "昭关石塔",
+          "adname": "润州区",
+          "address": "利商街与西津渡街交叉口东南100米",
+          "business_area": "西津渡",
+          "typecode": "110000",
+          "location": [
+            119.43108,
+            32.214578
+          ],
+          "tel": "0511-85288555",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": "周一至周日 00:00-24:00"
+        }
+      ],
+      "filtered_out": 2
+    },
+    {
+      "kind": "attraction",
+      "id": "A004",
+      "csv_name": "镇江博物馆",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.44,
+        32.213
+      ],
+      "queries": [
+        "镇江博物馆"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF014VZ",
+        "name": "镇江博物馆",
+        "adname": "润州区",
+        "address": "伯先路85号",
+        "business_area": "西津渡",
+        "typecode": "140100",
+        "location": [
+          119.431782,
+          32.213824
+        ],
+        "tel": "0511-85277143",
+        "cost": [],
+        "rating": "4.7",
+        "open_time": "10/08 周四 全天不开放；1/1-12/31 周二–周三, 周五–周日 09:00–17:00开放；01/01-10/07 周四 09:00–17:00开放；10/09-12/31 周四 09:00–17:00开放；1/1-12/31 周一 全天不开放；国庆节 09:00–20:00开放"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 779,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 89.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF014VZ",
+          "name": "镇江博物馆",
+          "adname": "润州区",
+          "address": "伯先路85号",
+          "business_area": "西津渡",
+          "typecode": "140100",
+          "location": [
+            119.431782,
+            32.213824
+          ],
+          "tel": "0511-85277143",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": "10/08 周四 全天不开放；1/1-12/31 周二–周三, 周五–周日 09:00–17:00开放；01/01-10/07 周四 09:00–17:00开放；10/09-12/31 周四 09:00–17:00开放；1/1-12/31 周一 全天不开放；国庆节 09:00–20:00开放"
+        },
+        {
+          "poi_id": "B01FF0PKFX",
+          "name": "镇江永泰昌博物馆",
+          "adname": "润州区",
+          "address": "灵鹫巷40号",
+          "business_area": [],
+          "typecode": "140100",
+          "location": [
+            119.43647,
+            32.206271
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.6",
+          "open_time": "周一至周日 09:00-11:30，13:30-16:30"
+        },
+        {
+          "poi_id": "B0KUFCVNLX",
+          "name": "镇江博物馆近代史展厅",
+          "adname": "润州区",
+          "address": "镇江博物馆附近",
+          "business_area": "大西路",
+          "typecode": "110000",
+          "location": [
+            119.43268,
+            32.213313
+          ],
+          "tel": "0511-85285032",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": "周一 全天关闭；周二至周日 09:00-17:00 10-01至10-07 周一至周日 09:00-17:00 最晚进入16:30"
+        },
+        {
+          "poi_id": "B01FF023AH",
+          "name": "镇江中国醋文化博物馆",
+          "adname": "丹徒区",
+          "address": "恒顺大道66号",
+          "business_area": [],
+          "typecode": "140100",
+          "location": [
+            119.479624,
+            32.102326
+          ],
+          "tel": "0511-85307790;12301",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": "周一至周日 09:00-17:00 最晚进入16:00"
+        },
+        {
+          "poi_id": "B0LGV1ZED3",
+          "name": "中国镇江救生博物馆",
+          "adname": "润州区",
+          "address": "西津渡古街与西津渡街交叉口东南120米",
+          "business_area": "西津渡",
+          "typecode": "140100",
+          "location": [
+            119.431125,
+            32.214775
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.4",
+          "open_time": "周一至周日 09:00-16:30"
+        }
+      ],
+      "filtered_out": 5
+    },
+    {
+      "kind": "attraction",
+      "id": "A005",
+      "csv_name": "北固山",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.455,
+        32.228
+      ],
+      "queries": [
+        "北固山"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF00853",
+        "name": "北固山公园",
+        "adname": "京口区",
+        "address": "东吴路3号",
+        "business_area": [],
+        "typecode": "110101",
+        "location": [
+          119.457298,
+          32.216642
+        ],
+        "tel": "0511-88858088",
+        "cost": [],
+        "rating": "4.7",
+        "open_time": "周一至周日 08:30-16:30"
+      },
+      "score": {
+        "similarity": 0.75,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 6.0,
+        "distance_m": 1281,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 76.9
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF00853",
+          "name": "北固山公园",
+          "adname": "京口区",
+          "address": "东吴路3号",
+          "business_area": [],
+          "typecode": "110101",
+          "location": [
+            119.457298,
+            32.216642
+          ],
+          "tel": "0511-88858088",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": "周一至周日 08:30-16:30"
+        },
+        {
+          "poi_id": "B01FF02DXL",
+          "name": "北固山公园-甘露寺",
+          "adname": "京口区",
+          "address": "东吴路3号北固山公园内(北侧)",
+          "business_area": [],
+          "typecode": "110205",
+          "location": [
+            119.457446,
+            32.217808
+          ],
+          "tel": "0511-88858088",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": "周一至周日 07:30-17:30；16:30停止售票"
+        },
+        {
+          "poi_id": "B0FFFENAA1",
+          "name": "北固山公园-多景楼",
+          "adname": "京口区",
+          "address": "滨水路(北固山风景区)",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.456798,
+            32.217879
+          ],
+          "tel": "0511-88858088",
+          "cost": [],
+          "rating": "3.7",
+          "open_time": "周一至周日 08:00-04:30"
+        },
+        {
+          "poi_id": "B0KUB7SNUQ",
+          "name": "北固山公园-地宫",
+          "adname": "京口区",
+          "address": "东吴路3号北固山公园",
+          "business_area": [],
+          "typecode": "110200",
+          "location": [
+            119.456755,
+            32.216742
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.6",
+          "open_time": "周一至周日 08:00-16:30"
+        },
+        {
+          "poi_id": "B01FF0OSSF",
+          "name": "北固山公园-北固湾广场",
+          "adname": "京口区",
+          "address": "东吴路3号北固山公园",
+          "business_area": [],
+          "typecode": "110100",
+          "location": [
+            119.461407,
+            32.21952
+          ],
+          "tel": "0511-88812169",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": "周一至周日 08:00-19:00"
+        }
+      ],
+      "filtered_out": 4
+    },
+    {
+      "kind": "attraction",
+      "id": "A006",
+      "csv_name": "焦山",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.478,
+        32.242
+      ],
+      "queries": [
+        "焦山"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF0O69Z",
+        "name": "焦山景区",
+        "adname": "京口区",
+        "address": "东吴路",
+        "business_area": [],
+        "typecode": "110202",
+        "location": [
+          119.488094,
+          32.236547
+        ],
+        "tel": "0511-88817103;0511-80900601",
+        "cost": [],
+        "rating": "4.7",
+        "open_time": "周一至周日:8:00-17:30"
+      },
+      "score": {
+        "similarity": 0.72,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 6.0,
+        "distance_m": 1126,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 75.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF0O69Z",
+          "name": "焦山景区",
+          "adname": "京口区",
+          "address": "东吴路",
+          "business_area": [],
+          "typecode": "110202",
+          "location": [
+            119.488094,
+            32.236547
+          ],
+          "tel": "0511-88817103;0511-80900601",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": "周一至周日:8:00-17:30"
+        },
+        {
+          "poi_id": "B01FF0PJSZ",
+          "name": "焦山景区-松寥山",
+          "adname": "京口区",
+          "address": "东吴路焦山景区(西北角)",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.484198,
+            32.240641
+          ],
+          "tel": "0511-88817103",
+          "cost": [],
+          "rating": "3.6",
+          "open_time": "3月21日-10月31日 08:00-17:45"
+        },
+        {
+          "poi_id": "B01FF0P2NY",
+          "name": "焦山景区-鹤园",
+          "adname": "京口区",
+          "address": "东吴路焦山景区",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.48613,
+            32.23693
+          ],
+          "tel": "0511-88817103",
+          "cost": [],
+          "rating": "3.3",
+          "open_time": "03月01日至07月3109月01日至10月31日 ��08:00-17:30 停止售票:16:15 停止入场:16:30；8月 ��08:00-18:00 停止售票:16:30 停止入场:16:45；11月01日至02月28日 ��08:00-17:00 停止售票:16:00 停止入场:16:15"
+        },
+        {
+          "poi_id": "B01FF01RFV",
+          "name": "焦山景区-定慧寺",
+          "adname": "京口区",
+          "address": "东吴路焦山景区内(西侧)",
+          "business_area": [],
+          "typecode": "110205",
+          "location": [
+            119.483736,
+            32.236672
+          ],
+          "tel": "0511-88817103;0511-88961110",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": "周一至周日 07:30-17:00"
+        },
+        {
+          "poi_id": "B0HR7YQ6KI",
+          "name": "焦山景区-百草园",
+          "adname": "京口区",
+          "address": "东吴路焦山景区",
+          "business_area": [],
+          "typecode": "110200",
+          "location": [
+            119.488526,
+            32.237643
+          ],
+          "tel": "0511-88817103",
+          "cost": [],
+          "rating": "2.6",
+          "open_time": "08:00-17:30 , 具体开放时间以现场公示为准"
+        }
+      ],
+      "filtered_out": 5
+    },
+    {
+      "kind": "attraction",
+      "id": "A007",
+      "csv_name": "南山风景区",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.455,
+        32.165
+      ],
+      "queries": [
+        "南山风景区"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFF0BTHZ",
+        "name": "南山风景区",
+        "adname": "润州区",
+        "address": "竹林路98号",
+        "business_area": [],
+        "typecode": "110202",
+        "location": [
+          119.44836,
+          32.167452
+        ],
+        "tel": "0511-84498660",
+        "cost": [],
+        "rating": "4.6",
+        "open_time": "1月1日-12月31日 07:30-17:30"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 682,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 89.1
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFF0BTHZ",
+          "name": "南山风景区",
+          "adname": "润州区",
+          "address": "竹林路98号",
+          "business_area": [],
+          "typecode": "110202",
+          "location": [
+            119.44836,
+            32.167452
+          ],
+          "tel": "0511-84498660",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": "1月1日-12月31日 07:30-17:30"
+        },
+        {
+          "poi_id": "B01FF029L2",
+          "name": "南山风景区竹林景区",
+          "adname": "润州区",
+          "address": "竹林路98号",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.450518,
+            32.177036
+          ],
+          "tel": "0511-84423090",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": "周一至周日 07:30-17:30"
+        },
+        {
+          "poi_id": "B01FF01RIW",
+          "name": "南山风景区招隐景区",
+          "adname": "润州区",
+          "address": "竹林路98号南山风景区",
+          "business_area": [],
+          "typecode": "110202",
+          "location": [
+            119.445527,
+            32.17337
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": "周一至周日 07:30-17:30"
+        },
+        {
+          "poi_id": "B0FFF2WJ5X",
+          "name": "南山风景区-夹山",
+          "adname": "润州区",
+          "address": "竹林路98号南山风景区",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.450372,
+            32.174546
+          ],
+          "tel": "0511-84498660",
+          "cost": [],
+          "rating": "3.5",
+          "open_time": "周一至周日 07:30-17:30 最晚进入16:30"
+        },
+        {
+          "poi_id": "B0FFGLJJ7Z",
+          "name": "南山风景区-观音山圆通寺",
+          "adname": "润州区",
+          "address": "竹林路98号南山风景区(东北角)",
+          "business_area": [],
+          "typecode": "110205",
+          "location": [
+            119.457774,
+            32.180564
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": "周一至周日 05:00-17:00"
+        }
+      ],
+      "filtered_out": 3
+    },
+    {
+      "kind": "attraction",
+      "id": "A008",
+      "csv_name": "宝华山",
+      "csv_area": "句容市",
+      "csv_coord": [
+        119.083,
+        32.128
+      ],
+      "queries": [
+        "宝华山"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF01PZ9",
+        "name": "宝华山",
+        "adname": "句容市",
+        "address": "句容市",
+        "business_area": [],
+        "typecode": "190203|110200",
+        "location": [
+          119.078047,
+          32.132994
+        ],
+        "tel": "",
+        "cost": [],
+        "rating": [],
+        "open_time": []
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 725,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 89.1
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF00SET",
+          "name": "宝华山国家森林公园",
+          "adname": "句容市",
+          "address": "宝华镇杨柳泉路",
+          "business_area": [],
+          "typecode": "110202",
+          "location": [
+            119.084254,
+            32.127501
+          ],
+          "tel": "4001588815",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": "08:00-21:00 最晚进入20:30售票截止时间北门入口为20:30,南门、山周一方入口为16:30"
+        },
+        {
+          "poi_id": "B01FF01PZ9",
+          "name": "宝华山",
+          "adname": "句容市",
+          "address": "句容市",
+          "business_area": [],
+          "typecode": "190203|110200",
+          "location": [
+            119.078047,
+            32.132994
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": [],
+          "open_time": []
+        },
+        {
+          "poi_id": "B0M27SJOZG",
+          "name": "宝华山·森林动物王国",
+          "adname": "句容市",
+          "address": "宝华山森林公园北门游客中心旁",
+          "business_area": [],
+          "typecode": "110102",
+          "location": [
+            119.092393,
+            32.145362
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.9",
+          "open_time": "周一至周日 08:00-21:00 最晚进入20:30"
+        },
+        {
+          "poi_id": "B0L126S2MO",
+          "name": "宝华山乐谷景区",
+          "adname": "句容市",
+          "address": "中宝大道与312国道辅路交叉口东南60米",
+          "business_area": [],
+          "typecode": "110200",
+          "location": [
+            119.143836,
+            32.141464
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.2",
+          "open_time": "周一至周日 08:00-17:00"
+        }
+      ],
+      "filtered_out": 6
+    },
+    {
+      "kind": "attraction",
+      "id": "A009",
+      "csv_name": "茅山",
+      "csv_area": "句容市",
+      "csv_coord": [
+        119.3,
+        31.78
+      ],
+      "queries": [
+        "茅山风景区-茅山道院"
+      ],
+      "status": "matched",
+      "reason": "人工指定父级 POI",
+      "chosen": {
+        "poi_id": "B01FF01RLF",
+        "name": "茅山风景区-茅山道院",
+        "adname": "句容市",
+        "address": "大茅路茅山风景区(西南角)",
+        "business_area": [],
+        "typecode": "110205",
+        "location": [
+          119.31536,
+          31.782319
+        ],
+        "tel": "0511-87828446",
+        "cost": [],
+        "rating": "4.3",
+        "open_time": "周一至周日 08:00-16:50"
+      },
+      "score": {
+        "similarity": 0.72,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 1475,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 100.0
+      },
+      "candidates": []
+    },
+    {
+      "kind": "attraction",
+      "id": "A010",
+      "csv_name": "中国镇江醋文化博物馆",
+      "csv_area": "丹徒区",
+      "csv_coord": [
+        119.47,
+        32.15
+      ],
+      "queries": [
+        "中国镇江醋文化博物馆"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFHVQ6GF",
+        "name": "中国镇江醋文化博物馆-陈列馆",
+        "adname": "丹徒区",
+        "address": "新城广园路66号(恒顺工业园隔壁)中国镇江醋文化博物馆内",
+        "business_area": [],
+        "typecode": "140000",
+        "location": [
+          119.478943,
+          32.102407
+        ],
+        "tel": "",
+        "cost": [],
+        "rating": "3.9",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 0.833,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 4.0,
+        "distance_m": 5359,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 75.6
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF023AH",
+          "name": "镇江中国醋文化博物馆",
+          "adname": "丹徒区",
+          "address": "恒顺大道66号",
+          "business_area": [],
+          "typecode": "140100",
+          "location": [
+            119.479624,
+            32.102326
+          ],
+          "tel": "0511-85307790;12301",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": "周一至周日 09:00-17:00 最晚进入16:00"
+        },
+        {
+          "poi_id": "B0FFHVQ6GF",
+          "name": "中国镇江醋文化博物馆-陈列馆",
+          "adname": "丹徒区",
+          "address": "新城广园路66号(恒顺工业园隔壁)中国镇江醋文化博物馆内",
+          "business_area": [],
+          "typecode": "140000",
+          "location": [
+            119.478943,
+            32.102407
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.9",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFHZ2QGI",
+          "name": "中国镇江醋文化博物馆-体验馆",
+          "adname": "丹徒区",
+          "address": "宜城街道宜城街道新城广园路66号(恒顺工业园隔壁)中国镇江醋文化博物馆内",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.478599,
+            32.102242
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.7",
+          "open_time": "周一至周日 09:00-17:00 最晚进入16:00"
+        },
+        {
+          "poi_id": "B0LU2DV6JT",
+          "name": "中国镇江醋文化博物馆-观鱼长廊",
+          "adname": "丹徒区",
+          "address": "恒顺大道与盛园路交叉口东460米",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.478879,
+            32.102278
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "2.6",
+          "open_time": "周一至周日 09:00-17:00 最晚进入16:00"
+        }
+      ],
+      "filtered_out": 6
+    },
+    {
+      "kind": "attraction",
+      "id": "A011",
+      "csv_name": "梦溪园",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.45,
+        32.2
+      ],
+      "queries": [
+        "梦溪园"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFGJA7YD",
+        "name": "梦溪园",
+        "adname": "京口区",
+        "address": "梦溪园巷21号",
+        "business_area": "梦溪广场",
+        "typecode": "110204",
+        "location": [
+          119.462207,
+          32.203383
+        ],
+        "tel": "",
+        "cost": [],
+        "rating": "4.5",
+        "open_time": "周二至周日 09:00-17:00,节假日以官方通知为准"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 1209,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 88.5
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFGJA7YD",
+          "name": "梦溪园",
+          "adname": "京口区",
+          "address": "梦溪园巷21号",
+          "business_area": "梦溪广场",
+          "typecode": "110204",
+          "location": [
+            119.462207,
+            32.203383
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": "周二至周日 09:00-17:00,节假日以官方通知为准"
+        },
+        {
+          "poi_id": "B0G2ZUG06Y",
+          "name": "梦溪园",
+          "adname": "丹徒区",
+          "address": "桑泽大道(西)与桑泽大道(北)交叉口南200米",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.364409,
+            32.114616
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.3",
+          "open_time": "周一至周日 00:00-24:00"
+        }
+      ],
+      "filtered_out": 8
+    },
+    {
+      "kind": "attraction",
+      "id": "A012",
+      "csv_name": "赛珍珠故居",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.44,
+        32.2
+      ],
+      "queries": [
+        "赛珍珠故居"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0H6G5ZGW2",
+        "name": "赛珍珠故居",
+        "adname": "润州区",
+        "address": "润州山路6号B幢赛珍珠纪念馆",
+        "business_area": "中山西路",
+        "typecode": "110203",
+        "location": [
+          119.434187,
+          32.202628
+        ],
+        "tel": "",
+        "cost": [],
+        "rating": "3.5",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 620,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 89.2
+      },
+      "candidates": [
+        {
+          "poi_id": "B0H6G5ZGW2",
+          "name": "赛珍珠故居",
+          "adname": "润州区",
+          "address": "润州山路6号B幢赛珍珠纪念馆",
+          "business_area": "中山西路",
+          "typecode": "110203",
+          "location": [
+            119.434187,
+            32.202628
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B01FF01S0Y",
+          "name": "赛珍珠纪念馆",
+          "adname": "润州区",
+          "address": "润州山路6号B幢",
+          "business_area": "中山西路",
+          "typecode": "110204",
+          "location": [
+            119.434074,
+            32.202545
+          ],
+          "tel": "0511-85221197",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0LG0L72TL",
+          "name": "赛珍珠广场",
+          "adname": "润州区",
+          "address": "润州山路6号B幢赛珍珠纪念馆内(东侧)",
+          "business_area": "中山西路",
+          "typecode": "110105",
+          "location": [
+            119.435171,
+            32.20269
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.3",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B0LAA7O4Q7",
+          "name": "赛珍珠文化公园",
+          "adname": "润州区",
+          "address": "登云山路启迪协信太古城西侧约100米",
+          "business_area": "中山西路",
+          "typecode": "110101",
+          "location": [
+            119.434443,
+            32.202819
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.7",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B0MRP9KO2X",
+          "name": "赛珍珠站像",
+          "adname": "润州区",
+          "address": "润州山路6号B幢赛珍珠纪念馆",
+          "business_area": "中山西路",
+          "typecode": "110000",
+          "location": [
+            119.433975,
+            32.202775
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "1.7",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 2
+    },
+    {
+      "kind": "attraction",
+      "id": "A013",
+      "csv_name": "米芾书法公园",
+      "csv_area": "丹徒区",
+      "csv_coord": [
+        119.47,
+        32.14
+      ],
+      "queries": [
+        "米芾书法公园"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF0O74O",
+        "name": "米芾书法公园",
+        "adname": "丹徒区",
+        "address": "米芾路6号",
+        "business_area": [],
+        "typecode": "110202",
+        "location": [
+          119.389933,
+          32.128771
+        ],
+        "tel": "0511-80895327",
+        "cost": [],
+        "rating": "4.5",
+        "open_time": "周一至周日 08:30-17:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 7642,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 80.4
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF0O74O",
+          "name": "米芾书法公园",
+          "adname": "丹徒区",
+          "address": "米芾路6号",
+          "business_area": [],
+          "typecode": "110202",
+          "location": [
+            119.389933,
+            32.128771
+          ],
+          "tel": "0511-80895327",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": "周一至周日 08:30-17:00"
+        },
+        {
+          "poi_id": "B0GURHP388",
+          "name": "米芾书法公园-墨池广场",
+          "adname": "丹徒区",
+          "address": "米芾路6号米芾书法公园",
+          "business_area": [],
+          "typecode": "110105",
+          "location": [
+            119.391647,
+            32.117389
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.5",
+          "open_time": "周一至周日 00:00-24:00"
+        }
+      ],
+      "filtered_out": 8
+    },
+    {
+      "kind": "attraction",
+      "id": "A014",
+      "csv_name": "伯先公园",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.44,
+        32.21
+      ],
+      "queries": [
+        "伯先公园"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF00DZP",
+        "name": "伯先公园",
+        "adname": "润州区",
+        "address": "伯先路13号",
+        "business_area": "西津渡",
+        "typecode": "110101",
+        "location": [
+          119.428753,
+          32.211637
+        ],
+        "tel": "0511-85271972;0511-85277304",
+        "cost": [],
+        "rating": "4.4",
+        "open_time": "周一至周日 09:00-17:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 1074,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 88.7
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF00DZP",
+          "name": "伯先公园",
+          "adname": "润州区",
+          "address": "伯先路13号",
+          "business_area": "西津渡",
+          "typecode": "110101",
+          "location": [
+            119.428753,
+            32.211637
+          ],
+          "tel": "0511-85271972;0511-85277304",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": "周一至周日 09:00-17:00"
+        },
+        {
+          "poi_id": "B01FF0P4N2",
+          "name": "伯先公园-五卅演讲厅",
+          "adname": "润州区",
+          "address": "伯先路13号伯先公园(东侧)",
+          "business_area": "西津渡",
+          "typecode": "110000",
+          "location": [
+            119.429983,
+            32.211383
+          ],
+          "tel": "0511-85271972",
+          "cost": [],
+          "rating": "3.6",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0KUFC7B7O",
+          "name": "婺役伯先公园(北门)",
+          "adname": "润州区",
+          "address": "镇江魔幻海洋世界(东南角)",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.434956,
+            32.220008
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": [],
+          "open_time": []
+        },
+        {
+          "poi_id": "B0LGTXSMDN",
+          "name": "伯先公园-休息亭",
+          "adname": "润州区",
+          "address": "伯先路13号伯先公园内(东侧)",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.429598,
+            32.21149
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "2.5",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B0FFF2ZF7E",
+          "name": "赵公伯先之像",
+          "adname": "润州区",
+          "address": "伯先路13号伯先公园",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.430809,
+            32.211251
+          ],
+          "tel": "0511-85271972",
+          "cost": [],
+          "rating": "3.5",
+          "open_time": "周一至周日 00:00-24:00"
+        }
+      ],
+      "filtered_out": 2
+    },
+    {
+      "kind": "attraction",
+      "id": "A015",
+      "csv_name": "圌山",
+      "csv_area": "镇江新区",
+      "csv_coord": [
+        119.62,
+        32.22
+      ],
+      "queries": [
+        "圌山风景名胜区"
+      ],
+      "status": "matched",
+      "reason": "人工指定父级 POI",
+      "chosen": {
+        "poi_id": "B0FFKHNMKQ",
+        "name": "圌山风景名胜区",
+        "adname": "京口区",
+        "address": "圌山路9号",
+        "business_area": [],
+        "typecode": "110200",
+        "location": [
+          119.70842,
+          32.219961
+        ],
+        "tel": "0511-80961505",
+        "cost": [],
+        "rating": "4.7",
+        "open_time": "周一至周日 00:00-24:00"
+      },
+      "score": {
+        "similarity": 0.72,
+        "same_area": true,
+        "area_alias": true,
+        "alias_bonus": 3.0,
+        "distance_m": 8318,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 100.0
+      },
+      "candidates": []
+    },
+    {
+      "kind": "attraction",
+      "id": "A016",
+      "csv_name": "扬中园博园",
+      "csv_area": "扬中市",
+      "csv_coord": [
+        119.82,
+        32.24
+      ],
+      "queries": [
+        "扬中园博园"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF0P9VL",
+        "name": "扬中园博园",
+        "adname": "扬中市",
+        "address": "扬中市经济开发区扬中市经济开发区扬中市经济开发区",
+        "business_area": [],
+        "typecode": "110000",
+        "location": [
+          119.842426,
+          32.196244
+        ],
+        "tel": "0511-88200168",
+        "cost": [],
+        "rating": "4.0",
+        "open_time": "周一至周日 08:30-17:00；8:00-17:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 5303,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 83.4
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF0P9VL",
+          "name": "扬中园博园",
+          "adname": "扬中市",
+          "address": "扬中市经济开发区扬中市经济开发区扬中市经济开发区",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.842426,
+            32.196244
+          ],
+          "tel": "0511-88200168",
+          "cost": [],
+          "rating": "4.0",
+          "open_time": "周一至周日 08:30-17:00；8:00-17:00"
+        },
+        {
+          "poi_id": "B0KRMLUDLN",
+          "name": "园博园河豚塔",
+          "adname": "扬中市",
+          "address": "扬中市经济开发区扬中市经济开发区扬中市经济开发区扬中园博园",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.832588,
+            32.195137
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": "周一至周日 00:00-24:00"
+        },
+        {
+          "poi_id": "B0FFJWX9SN",
+          "name": "中华河豚文化博览园",
+          "adname": "扬中市",
+          "address": "芳洲路扬中园博园(东侧)",
+          "business_area": [],
+          "typecode": "140200",
+          "location": [
+            119.844791,
+            32.195813
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": "周一至周日 08:30-17:00"
+        }
+      ],
+      "filtered_out": 7
+    },
+    {
+      "kind": "attraction",
+      "id": "A017",
+      "csv_name": "宝塔山公园",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.46,
+        32.19
+      ],
+      "queries": [
+        "宝塔山公园"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF00ANB",
+        "name": "宝塔山公园",
+        "adname": "京口区",
+        "address": "塔山路1号",
+        "business_area": "宝塔山公园",
+        "typecode": "110101",
+        "location": [
+          119.473916,
+          32.190325
+        ],
+        "tel": "0511-84440200",
+        "cost": [],
+        "rating": "4.4",
+        "open_time": "周一至周日 08:00-17:00 最晚进入17:00；具体开放时间需咨询景区"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 1310,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 88.4
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF00ANB",
+          "name": "宝塔山公园",
+          "adname": "京口区",
+          "address": "塔山路1号",
+          "business_area": "宝塔山公园",
+          "typecode": "110101",
+          "location": [
+            119.473916,
+            32.190325
+          ],
+          "tel": "0511-84440200",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": "周一至周日 08:00-17:00 最晚进入17:00；具体开放时间需咨询景区"
+        },
+        {
+          "poi_id": "B0FFHHLSBG",
+          "name": "宝塔山公园-僧伽塔",
+          "adname": "京口区",
+          "address": "塔山路1号",
+          "business_area": "宝塔山公园",
+          "typecode": "110000",
+          "location": [
+            119.473896,
+            32.190356
+          ],
+          "tel": "0511-84440200",
+          "cost": [],
+          "rating": "3.3",
+          "open_time": "周一至周日 08:00-17:00"
+        }
+      ],
+      "filtered_out": 8
+    },
+    {
+      "kind": "attraction",
+      "id": "A018",
+      "csv_name": "丹阳总前委旧址",
+      "csv_area": "丹阳市",
+      "csv_coord": [
+        119.58,
+        31.99
+      ],
+      "queries": [
+        "丹阳总前委旧址"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF024J7",
+        "name": "总前委旧址",
+        "adname": "丹阳市",
+        "address": "宝塔弄5号",
+        "business_area": [],
+        "typecode": "110000",
+        "location": [
+          119.573638,
+          31.993921
+        ],
+        "tel": "0511-86525597",
+        "cost": [],
+        "rating": "4.2",
+        "open_time": "周二至周日 09:30-11:30；14:30-17:00(夏令时),14:00-16:30(冬令时)周一 闭馆"
+      },
+      "score": {
+        "similarity": 0.833,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 742,
+        "branch_hit": false,
+        "brand_contains": null,
+        "total": 77.4
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF024J7",
+          "name": "总前委旧址",
+          "adname": "丹阳市",
+          "address": "宝塔弄5号",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.573638,
+            31.993921
+          ],
+          "tel": "0511-86525597",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": "周二至周日 09:30-11:30；14:30-17:00(夏令时),14:00-16:30(冬令时)周一 闭馆"
+        },
+        {
+          "poi_id": "B0JAAOPLK7",
+          "name": "总前委旧址公益电影放映点",
+          "adname": "丹阳市",
+          "address": "宝塔弄5号总前委旧址内(东侧)",
+          "business_area": [],
+          "typecode": "080600",
+          "location": [
+            119.573767,
+            31.993883
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.0",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0KUBRX2OB",
+          "name": "旗台",
+          "adname": "丹阳市",
+          "address": "宝塔弄5号总前委旧址",
+          "business_area": [],
+          "typecode": "110000",
+          "location": [
+            119.57372,
+            31.993882
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "1.0",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 1
+    },
+    {
+      "kind": "hotel",
+      "id": "H001",
+      "csv_name": "汉庭酒店(镇江火车站店)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.43,
+        32.198
+      ],
+      "queries": [
+        "汉庭酒店"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFFEBTI0",
+        "name": "汉庭酒店(镇江火车站北广场店)",
+        "adname": "润州区",
+        "address": "中山西路100号(火车站北广场对面)",
+        "business_area": "中山西路",
+        "typecode": "100105",
+        "location": [
+          119.43336,
+          32.200384
+        ],
+        "tel": "0511-88986666",
+        "cost": [],
+        "rating": "4.5",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 413,
+        "branch_hit": true,
+        "brand_contains": true,
+        "total": 98.3
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFFFI1JP",
+          "name": "汉庭酒店(镇江大港蝴蝶城市广场店)",
+          "adname": "京口区",
+          "address": "扬子江路168号蝴蝶商业广场8栋107号",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.677348,
+            32.160731
+          ],
+          "tel": "0511-83997088",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFKTJM77",
+          "name": "汉庭酒店(句容吾悦广场店)",
+          "adname": "句容市",
+          "address": "汉庭句容吾悦广场酒店停车场东门",
+          "business_area": "吾悦广场(句容店)",
+          "typecode": "100100",
+          "location": [
+            119.169819,
+            31.927366
+          ],
+          "tel": "0511-85979888",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0MUVSVHFH",
+          "name": "汉庭酒店(镇江西津渡景区店)",
+          "adname": "润州区",
+          "address": "长江路243号2幢",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.427753,
+            32.214633
+          ],
+          "tel": "0511-88903666;17312969911",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": []
+        },
+        {
+          "poi_id": "B01FF02E9E",
+          "name": "汉庭酒店(镇江苏宁广场永安路店)",
+          "adname": "京口区",
+          "address": "解放路68号",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.455331,
+            32.201375
+          ],
+          "tel": "0511-85983555",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0IRLYG869",
+          "name": "汉庭酒店(句容宝华仙林翠谷店)",
+          "adname": "句容市",
+          "address": "宝华镇仙林东路333号",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.049622,
+            32.1293
+          ],
+          "tel": "0511-80276686",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "hotel",
+      "id": "H002",
+      "csv_name": "格林豪泰(镇江大市口店)",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.45,
+        32.205
+      ],
+      "queries": [
+        "格林豪泰"
+      ],
+      "status": "review",
+      "reason": "疑似配到别的分店（相距 5131m）",
+      "chosen": {
+        "poi_id": "B0FFG8MI5T",
+        "name": "格林豪泰酒店(镇江丁卯工业园区吾悦广场店)",
+        "adname": "京口区",
+        "address": "丁卯桥路200号",
+        "business_area": [],
+        "typecode": "100105",
+        "location": [
+          119.496625,
+          32.181074
+        ],
+        "tel": "0511-80871111",
+        "cost": [],
+        "rating": "4.2",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 0.8,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 5131,
+        "branch_hit": false,
+        "brand_contains": true,
+        "total": 68.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF01N91",
+          "name": "格林豪泰(镇江中央大街大润发店)",
+          "adname": "润州区",
+          "address": "中山西路2号(电力路与中山西路交叉口)",
+          "business_area": "中山西路",
+          "typecode": "100105",
+          "location": [
+            119.444011,
+            32.203856
+          ],
+          "tel": "0511-80909660",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": []
+        },
+        {
+          "poi_id": "B01FF0POAH",
+          "name": "格林豪泰酒店(吾悦广场句容站店)",
+          "adname": "句容市",
+          "address": "华阳南路243省道交叉口",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.164764,
+            31.917184
+          ],
+          "tel": "15605288090",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": []
+        },
+        {
+          "poi_id": "B01FF0PJWN",
+          "name": "格林豪泰(扬中中央商场港东北路店)",
+          "adname": "扬中市",
+          "address": "三茅镇港东北路32号(美食一条街)",
+          "business_area": "三茅",
+          "typecode": "100105",
+          "location": [
+            119.829428,
+            32.242078
+          ],
+          "tel": "0511-85925909;0511-85925998",
+          "cost": [],
+          "rating": "4.3",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFG8MI5T",
+          "name": "格林豪泰酒店(镇江丁卯工业园区吾悦广场店)",
+          "adname": "京口区",
+          "address": "丁卯桥路200号",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.496625,
+            32.181074
+          ],
+          "tel": "0511-80871111",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFMGDLD8",
+          "name": "格林豪泰智选酒店(丹阳眼镜工业园区中北学院店)",
+          "adname": "丹阳市",
+          "address": "开发区练湖241省道与北二环交界处",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.54565,
+            32.016276
+          ],
+          "tel": "0511-80267777",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "hotel",
+      "id": "H003",
+      "csv_name": "锦江之星(镇江西津渡店)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.437,
+        32.215
+      ],
+      "queries": [
+        "锦江之星"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFITJN61",
+        "name": "锦江之星品尚(镇江万达广场西津渡酒店)",
+        "adname": "润州区",
+        "address": "大西路与宝塔路交叉口西北10米",
+        "business_area": "大西路",
+        "typecode": "100105",
+        "location": [
+          119.4416,
+          32.210902
+        ],
+        "tel": "0511-80988988;18061181137",
+        "cost": [],
+        "rating": "4.5",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 0.8,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 628,
+        "branch_hit": false,
+        "brand_contains": true,
+        "total": 75.5
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFHJXR2W",
+          "name": "锦江之星(镇江江苏大学店)",
+          "adname": "京口区",
+          "address": "学府路59号",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.471856,
+            32.195655
+          ],
+          "tel": "0511-88817766",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFJQYG8F",
+          "name": "锦江之星风尚酒店(镇江大港平昌路店)",
+          "adname": "京口区",
+          "address": "大港平昌路118号",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.708732,
+            32.14322
+          ],
+          "tel": "0511-88819898",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFITJN61",
+          "name": "锦江之星品尚(镇江万达广场西津渡酒店)",
+          "adname": "润州区",
+          "address": "大西路与宝塔路交叉口西北10米",
+          "business_area": "大西路",
+          "typecode": "100105",
+          "location": [
+            119.4416,
+            32.210902
+          ],
+          "tel": "0511-80988988;18061181137",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFHQQXAK",
+          "name": "锦江之星品尚(扬中扬子中路店)",
+          "adname": "扬中市",
+          "address": "扬子中路146号",
+          "business_area": [],
+          "typecode": "100105",
+          "location": [
+            119.818913,
+            32.23748
+          ],
+          "tel": "0511-88585999;0511-88587999",
+          "cost": [],
+          "rating": "4.2",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "hotel",
+      "id": "H004",
+      "csv_name": "全季酒店(镇江火车站店)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.431,
+        32.198
+      ],
+      "queries": [
+        "全季酒店"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFLHW9KC",
+        "name": "全季酒店(镇江火车站南广场店)",
+        "adname": "润州区",
+        "address": "黄山西路26号领诚广场",
+        "business_area": "常发广场",
+        "typecode": "100105",
+        "location": [
+          119.431433,
+          32.195894
+        ],
+        "tel": "17768656633",
+        "cost": [],
+        "rating": "4.4",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 238,
+        "branch_hit": true,
+        "brand_contains": true,
+        "total": 99.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFG7JPR7",
+          "name": "全季酒店(镇江火车站店)",
+          "adname": "润州区",
+          "address": "常发大厦8号",
+          "business_area": "常发广场",
+          "typecode": "100105",
+          "location": [
+            119.432521,
+            32.195088
+          ],
+          "tel": "0511-85291818",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFIJNE5A",
+          "name": "全季酒店(镇江朱方路店)",
+          "adname": "润州区",
+          "address": "桃西路390号",
+          "business_area": "三茅宫",
+          "typecode": "100105",
+          "location": [
+            119.416911,
+            32.201561
+          ],
+          "tel": "0511-85619990,0",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFMF77LV",
+          "name": "全季酒店(镇江西津渡店)",
+          "adname": "润州区",
+          "address": "朱方路106-1号",
+          "business_area": "三茅宫",
+          "typecode": "100105",
+          "location": [
+            119.41727,
+            32.202196
+          ],
+          "tel": "0511-85279090",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFLHW9KC",
+          "name": "全季酒店(镇江火车站南广场店)",
+          "adname": "润州区",
+          "address": "黄山西路26号领诚广场",
+          "business_area": "常发广场",
+          "typecode": "100105",
+          "location": [
+            119.431433,
+            32.195894
+          ],
+          "tel": "17768656633",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0K1A7UB49",
+          "name": "全季酒店(镇江西津渡景区北门店)",
+          "adname": "润州区",
+          "address": "长江路243-3号",
+          "business_area": "西津渡",
+          "typecode": "100100",
+          "location": [
+            119.428218,
+            32.214886
+          ],
+          "tel": "0511-88616222",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "hotel",
+      "id": "H005",
+      "csv_name": "亚朵酒店(镇江大市口店)",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.452,
+        32.205
+      ],
+      "queries": [
+        "亚朵酒店"
+      ],
+      "status": "review",
+      "reason": "疑似配到别的分店（相距 26815m）",
+      "chosen": {
+        "poi_id": "B0J1U96A6T",
+        "name": "丹阳火车站眼镜城亚朵酒店",
+        "adname": "丹阳市",
+        "address": "东方路58号",
+        "business_area": [],
+        "typecode": "100100",
+        "location": [
+          119.597132,
+          31.997541
+        ],
+        "tel": "0511-86698889",
+        "cost": [],
+        "rating": "4.7",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 0.5,
+        "same_area": false,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 26815,
+        "branch_hit": false,
+        "brand_contains": true,
+        "total": 20.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFL8EPSR",
+          "name": "镇江西津渡金山寺风景区亚朵酒店",
+          "adname": "润州区",
+          "address": "长江新天地商业广场6幢6号",
+          "business_area": "金山宝地商务公馆",
+          "typecode": "100100",
+          "location": [
+            119.424219,
+            32.218091
+          ],
+          "tel": "0511-85237222",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0J1U96A6T",
+          "name": "丹阳火车站眼镜城亚朵酒店",
+          "adname": "丹阳市",
+          "address": "东方路58号",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.597132,
+            31.997541
+          ],
+          "tel": "0511-86698889",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0J1VA32HJ",
+          "name": "镇江金山寺长江路亚朵X酒店",
+          "adname": "润州区",
+          "address": "长江路333号",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.400171,
+            32.204538
+          ],
+          "tel": "0511-88850000",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFJ4DKLQ",
+          "name": "镇江火车站南徐大道亚朵酒店",
+          "adname": "润州区",
+          "address": "南徐大道与黄山南路交叉口聚鑫雅苑3号楼",
+          "business_area": [],
+          "typecode": "100000",
+          "location": [
+            119.441458,
+            32.185692
+          ],
+          "tel": "0511-85210999",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 1
+    },
+    {
+      "kind": "hotel",
+      "id": "H006",
+      "csv_name": "镇江国际饭店",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.448,
+        32.203
+      ],
+      "queries": [
+        "镇江国际饭店"
+      ],
+      "status": "review",
+      "reason": "品牌名对不上",
+      "chosen": {
+        "poi_id": "B0L1T61Q4S",
+        "name": "镇江国际中心桔子水晶酒店",
+        "adname": "京口区",
+        "address": "解放路218号",
+        "business_area": "大市口",
+        "typecode": "100100",
+        "location": [
+          119.454683,
+          32.204808
+        ],
+        "tel": "0511-89988888",
+        "cost": [],
+        "rating": "4.7",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 0.556,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 660,
+        "branch_hit": false,
+        "brand_contains": false,
+        "total": 60.7
+      },
+      "candidates": [
+        {
+          "poi_id": "B0L1T61Q4S",
+          "name": "镇江国际中心桔子水晶酒店",
+          "adname": "京口区",
+          "address": "解放路218号",
+          "business_area": "大市口",
+          "typecode": "100100",
+          "location": [
+            119.454683,
+            32.204808
+          ],
+          "tel": "0511-89988888",
+          "cost": [],
+          "rating": "4.7",
+          "open_time": []
+        },
+        {
+          "poi_id": "B01FF01TTW",
+          "name": "曙光国际大酒店",
+          "adname": "句容市",
+          "address": "文昌东路2号",
+          "business_area": [],
+          "typecode": "100103|050000",
+          "location": [
+            119.164741,
+            31.96123
+          ],
+          "tel": "0511-85099999",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0K0T5MZWL",
+          "name": "镇江佰润国际酒店",
+          "adname": "润州区",
+          "address": "黄山南路21号",
+          "business_area": "天和星城",
+          "typecode": "100100",
+          "location": [
+            119.440726,
+            32.193022
+          ],
+          "tel": "0511-80877777",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFJEZFF4",
+          "name": "美豪国际酒店(丹阳站店)",
+          "adname": "丹阳市",
+          "address": "齐梁路88号融锦广场",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.613351,
+            32.011693
+          ],
+          "tel": "0511-86951999",
+          "cost": [],
+          "rating": "4.9",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0LAAZEMMT",
+          "name": "镇江文旅九华国际酒店",
+          "adname": "润州区",
+          "address": "南徐大道66号",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.430365,
+            32.186151
+          ],
+          "tel": "0511-85583333",
+          "cost": [],
+          "rating": "4.5",
+          "open_time": []
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "hotel",
+      "id": "H007",
+      "csv_name": "西津渡民宿(示例)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.438,
+        32.216
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "hotel",
+      "id": "H008",
+      "csv_name": "南山景区别墅民宿(示例)",
+      "csv_area": "丹徒区",
+      "csv_coord": [
+        119.455,
+        32.17
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "hotel",
+      "id": "H009",
+      "csv_name": "镇江新区智选假日酒店",
+      "csv_area": "镇江新区",
+      "csv_coord": [
+        119.56,
+        32.18
+      ],
+      "queries": [
+        "镇江新区智选假日酒店"
+      ],
+      "status": "review",
+      "reason": "疑似配到别的分店（相距 52078m）",
+      "chosen": {
+        "poi_id": "B0JGL7LGGU",
+        "name": "智选假日酒店(仙林大学城店)",
+        "adname": "句容市",
+        "address": "仙林东路2号",
+        "business_area": [],
+        "typecode": "100100",
+        "location": [
+          119.01097,
+          32.122695
+        ],
+        "tel": "19905115966",
+        "cost": [],
+        "rating": "4.6",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 0.75,
+        "same_area": false,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 52078,
+        "branch_hit": false,
+        "brand_contains": true,
+        "total": 35.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B0M1R5HIB3",
+          "name": "丹阳智选假日酒店",
+          "adname": "丹阳市",
+          "address": "丹凤北路西侧(丹凤北路178号)1-6层",
+          "business_area": [],
+          "typecode": "100000",
+          "location": [
+            119.581484,
+            31.999267
+          ],
+          "tel": "0511-86989999",
+          "cost": [],
+          "rating": "5.0",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0JGL7LGGU",
+          "name": "智选假日酒店(仙林大学城店)",
+          "adname": "句容市",
+          "address": "仙林东路2号",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.01097,
+            32.122695
+          ],
+          "tel": "19905115966",
+          "cost": [],
+          "rating": "4.6",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0KA6ULXAO",
+          "name": "句容仙林智选假日酒店大堂",
+          "adname": "句容市",
+          "address": "仙林东路2号智选假日酒店(仙林大学城店)",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.01109,
+            32.122622
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": [],
+          "open_time": []
+        },
+        {
+          "poi_id": "B0JB2UZE8M",
+          "name": "智选假日酒店(建设中)",
+          "adname": "扬中市",
+          "address": "迎宾大道南侧三沙路西侧",
+          "business_area": [],
+          "typecode": "100100",
+          "location": [
+            119.808483,
+            32.221934
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": [],
+          "open_time": []
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "hotel",
+      "id": "H010",
+      "csv_name": "句容茅山温泉酒店(示例)",
+      "csv_area": "句容市",
+      "csv_coord": [
+        119.31,
+        31.79
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R001",
+      "csv_name": "宴春酒楼(大市口店)",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.448,
+        32.205
+      ],
+      "queries": [
+        "宴春酒楼"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0KUZ5O0K8",
+        "name": "宴春酒楼(大市口店)",
+        "adname": "京口区",
+        "address": "解放路87号(近大市口南站)",
+        "business_area": "大市口",
+        "typecode": "050101",
+        "location": [
+          119.454332,
+          32.203014
+        ],
+        "tel": "0511-85010477;0511-85010478",
+        "cost": [],
+        "rating": "4.1",
+        "open_time": []
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 635,
+        "branch_hit": true,
+        "brand_contains": true,
+        "total": 97.5
+      },
+      "candidates": [
+        {
+          "poi_id": "B0KUZ5O0K8",
+          "name": "宴春酒楼(大市口店)",
+          "adname": "京口区",
+          "address": "解放路87号(近大市口南站)",
+          "business_area": "大市口",
+          "typecode": "050101",
+          "location": [
+            119.454332,
+            32.203014
+          ],
+          "tel": "0511-85010477;0511-85010478",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0MRKL4GMT",
+          "name": "宴春酒楼专卖店",
+          "adname": "润州区",
+          "address": "支路解放路4号自由领地",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.458175,
+            32.192225
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.1",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0FFHO9T2Z",
+          "name": "老宴春(小米山路店)",
+          "adname": "京口区",
+          "address": "桃花坞132号商住楼",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.478889,
+            32.208435
+          ],
+          "tel": "0511-88851777",
+          "cost": "61.00",
+          "rating": "4.2",
+          "open_time": "周一至周日 09:00-14:00,16:30-21:00"
+        },
+        {
+          "poi_id": "B0J2OAFJCK",
+          "name": "全成小宴春小碗菜",
+          "adname": "句容市",
+          "address": "创业路与明德路交叉口西南60米",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.118049,
+            31.993933
+          ],
+          "tel": "",
+          "cost": "29.00",
+          "rating": "4.1",
+          "open_time": "周一至周日 09:00-18:00"
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "restaurant",
+      "id": "R002",
+      "csv_name": "邵顺兴锅盖面(金山宝地店)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.418,
+        32.222
+      ],
+      "queries": [
+        "邵顺兴锅盖面"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFIRXH8K",
+        "name": "邵顺兴锅盖面(金山宝地店)",
+        "adname": "润州区",
+        "address": "长江路金山宝地小区2栋101-102号",
+        "business_area": "金山宝地商务公馆",
+        "typecode": "050100",
+        "location": [
+          119.417633,
+          32.213187
+        ],
+        "tel": "18952944662",
+        "cost": "24.00",
+        "rating": "4.4",
+        "open_time": "周一至周日 06:30-15:30 02-12至02-16 周一至周日 全天关闭"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 981,
+        "branch_hit": true,
+        "brand_contains": true,
+        "total": 96.1
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFKDHSM2",
+          "name": "邵顺兴面馆第五直营店",
+          "adname": "润州区",
+          "address": "运河路2号-6号(邮政大厦西南门旁)",
+          "business_area": "中山西路",
+          "typecode": "050000",
+          "location": [
+            119.445283,
+            32.20294
+          ],
+          "tel": "13951280199",
+          "cost": "27.00",
+          "rating": "4.2",
+          "open_time": "周一至周日 06:00-20:00"
+        },
+        {
+          "poi_id": "B0FFIRXH8K",
+          "name": "邵顺兴锅盖面(金山宝地店)",
+          "adname": "润州区",
+          "address": "长江路金山宝地小区2栋101-102号",
+          "business_area": "金山宝地商务公馆",
+          "typecode": "050100",
+          "location": [
+            119.417633,
+            32.213187
+          ],
+          "tel": "18952944662",
+          "cost": "24.00",
+          "rating": "4.4",
+          "open_time": "周一至周日 06:30-15:30 02-12至02-16 周一至周日 全天关闭"
+        },
+        {
+          "poi_id": "B01FF01NBM",
+          "name": "邵顺兴锅盖面(大市口总店)",
+          "adname": "京口区",
+          "address": "古更楼巷1-101号",
+          "business_area": "大市口",
+          "typecode": "050100",
+          "location": [
+            119.455991,
+            32.204865
+          ],
+          "tel": "0511-85022240",
+          "cost": "23.00",
+          "rating": "4.5",
+          "open_time": "周一至周日 06:00-14:30"
+        },
+        {
+          "poi_id": "B0FFH09H3K",
+          "name": "邵顺兴锅盖面(丹徒新区店)",
+          "adname": "丹徒区",
+          "address": "丹徒新城玉兰小区建设银行隔壁",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.43925,
+            32.133735
+          ],
+          "tel": "18112800216",
+          "cost": "20.00",
+          "rating": "4.6",
+          "open_time": "周一至周日 06:00-14:00,17:00-20:00"
+        },
+        {
+          "poi_id": "B0FFH430N8",
+          "name": "邵顺兴镇江锅盖面(美林湾四和苑店)",
+          "adname": "京口区",
+          "address": "谷阳路66号五区2幢第1至2层",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.489025,
+            32.165817
+          ],
+          "tel": "",
+          "cost": "27.00",
+          "rating": "3.9",
+          "open_time": "周一至周日 10:00-21:00"
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "restaurant",
+      "id": "R003",
+      "csv_name": "李嫂锅盖面(西津渡店)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.438,
+        32.216
+      ],
+      "queries": [
+        "李嫂锅盖面"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFF2SNCD",
+        "name": "李嫂锅盖面(西津渡店)",
+        "adname": "润州区",
+        "address": "金山街道西津渡西长安里",
+        "business_area": "西津渡",
+        "typecode": "050100",
+        "location": [
+          119.429049,
+          32.213939
+        ],
+        "tel": "0511-85275130;18136817635",
+        "cost": "30.00",
+        "rating": "3.5",
+        "open_time": "周一至周日 07:30-21:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 873,
+        "branch_hit": true,
+        "brand_contains": true,
+        "total": 96.5
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFF2SNCD",
+          "name": "李嫂锅盖面(西津渡店)",
+          "adname": "润州区",
+          "address": "金山街道西津渡西长安里",
+          "business_area": "西津渡",
+          "typecode": "050100",
+          "location": [
+            119.429049,
+            32.213939
+          ],
+          "tel": "0511-85275130;18136817635",
+          "cost": "30.00",
+          "rating": "3.5",
+          "open_time": "周一至周日 07:30-21:00"
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "restaurant",
+      "id": "R004",
+      "csv_name": "大华面馆(大市口店)",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.449,
+        32.205
+      ],
+      "queries": [
+        "大华面馆"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B0FFF9TE17",
+        "name": "大华面馆",
+        "adname": "润州区",
+        "address": "大西路363号",
+        "business_area": "大西路",
+        "typecode": "050100",
+        "location": [
+          119.438817,
+          32.21132
+        ],
+        "tel": "13196861755",
+        "cost": "24.00",
+        "rating": "4.7",
+        "open_time": "周一至周日 05:00-14:00"
+      },
+      "score": {
+        "similarity": 1.0,
+        "same_area": false,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 1188,
+        "branch_hit": false,
+        "brand_contains": true,
+        "total": 55.2
+      },
+      "candidates": [
+        {
+          "poi_id": "B0FFF9TE17",
+          "name": "大华面馆",
+          "adname": "润州区",
+          "address": "大西路363号",
+          "business_area": "大西路",
+          "typecode": "050100",
+          "location": [
+            119.438817,
+            32.21132
+          ],
+          "tel": "13196861755",
+          "cost": "24.00",
+          "rating": "4.7",
+          "open_time": "周一至周日 05:00-14:00"
+        },
+        {
+          "poi_id": "B0L0HPPXZI",
+          "name": "镇江大华面馆",
+          "adname": "扬中市",
+          "address": "江洲西路8号中央广场",
+          "business_area": "三茅",
+          "typecode": "050000",
+          "location": [
+            119.8255,
+            32.238516
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "4.4",
+          "open_time": []
+        },
+        {
+          "poi_id": "B0M64RKTWI",
+          "name": "镇江大华面馆",
+          "adname": "扬中市",
+          "address": "昌盛路与中昌东路交叉口西南20米",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.832725,
+            32.227425
+          ],
+          "tel": "",
+          "cost": "17.00",
+          "rating": "4.3",
+          "open_time": "周一至周日 06:00-14:00,16:30-21:00"
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "restaurant",
+      "id": "R005",
+      "csv_name": "老宴春(西津渡店)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.437,
+        32.216
+      ],
+      "queries": [
+        "老宴春"
+      ],
+      "status": "matched",
+      "reason": "",
+      "chosen": {
+        "poi_id": "B01FF00XX5",
+        "name": "老宴春饭店(人民街店)",
+        "adname": "润州区",
+        "address": "大西路人民街17号",
+        "business_area": "大西路",
+        "typecode": "050100",
+        "location": [
+          119.436023,
+          32.213792
+        ],
+        "tel": "0511-85271615",
+        "cost": "118.00",
+        "rating": "4.2",
+        "open_time": "周一至周日 06:30-10:00,11:00-13:00,15:00-19:30"
+      },
+      "score": {
+        "similarity": 0.75,
+        "same_area": true,
+        "area_alias": false,
+        "alias_bonus": 0.0,
+        "distance_m": 262,
+        "branch_hit": false,
+        "brand_contains": true,
+        "total": 74.0
+      },
+      "candidates": [
+        {
+          "poi_id": "B01FF00XX5",
+          "name": "老宴春饭店(人民街店)",
+          "adname": "润州区",
+          "address": "大西路人民街17号",
+          "business_area": "大西路",
+          "typecode": "050100",
+          "location": [
+            119.436023,
+            32.213792
+          ],
+          "tel": "0511-85271615",
+          "cost": "118.00",
+          "rating": "4.2",
+          "open_time": "周一至周日 06:30-10:00,11:00-13:00,15:00-19:30"
+        },
+        {
+          "poi_id": "B0FFG82HDC",
+          "name": "老宴春专卖(第一楼街步行街店)",
+          "adname": "京口区",
+          "address": "大市口解放路139号(金汇大厦西门西60米)",
+          "business_area": "大市口",
+          "typecode": "061100|050000",
+          "location": [
+            119.45305,
+            32.207151
+          ],
+          "tel": "18052888888",
+          "cost": "41.00",
+          "rating": "4.3",
+          "open_time": "周一至周日 08:00-19:30"
+        },
+        {
+          "poi_id": "B0FFHO9T2Z",
+          "name": "老宴春(小米山路店)",
+          "adname": "京口区",
+          "address": "桃花坞132号商住楼",
+          "business_area": [],
+          "typecode": "050100",
+          "location": [
+            119.478889,
+            32.208435
+          ],
+          "tel": "0511-88851777",
+          "cost": "61.00",
+          "rating": "4.2",
+          "open_time": "周一至周日 09:00-14:00,16:30-21:00"
+        },
+        {
+          "poi_id": "B0FFFW2KVD",
+          "name": "老宴春专卖店",
+          "adname": "京口区",
+          "address": "京口区实验小学南门西90米",
+          "business_area": "东吴路",
+          "typecode": "050100",
+          "location": [
+            119.467522,
+            32.210639
+          ],
+          "tel": "",
+          "cost": [],
+          "rating": "3.8",
+          "open_time": "周一至周日 08:00-19:00"
+        }
+      ],
+      "filtered_out": 0
+    },
+    {
+      "kind": "restaurant",
+      "id": "R006",
+      "csv_name": "镇江菜馆(示例)",
+      "csv_area": "京口区",
+      "csv_coord": [
+        119.45,
+        32.204
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R007",
+      "csv_name": "江南饭店(示例)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.44,
+        32.213
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R008",
+      "csv_name": "西津渡茶楼(示例)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.438,
+        32.216
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R009",
+      "csv_name": "句容茅山农家菜(示例)",
+      "csv_area": "句容市",
+      "csv_coord": [
+        119.3,
+        31.79
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R010",
+      "csv_name": "扬中河豚馆(示例)",
+      "csv_area": "扬中市",
+      "csv_coord": [
+        119.82,
+        32.24
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R011",
+      "csv_name": "丹阳眼镜城快餐(示例)",
+      "csv_area": "丹阳市",
+      "csv_coord": [
+        119.58,
+        31.99
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    },
+    {
+      "kind": "restaurant",
+      "id": "R012",
+      "csv_name": "镇江锅盖面博物馆餐厅(示例)",
+      "csv_area": "润州区",
+      "csv_coord": [
+        119.46,
+        32.19
+      ],
+      "queries": [],
+      "status": "placeholder",
+      "reason": "",
+      "chosen": null,
+      "score": null,
+      "candidates": []
+    }
+  ]
+}
