@@ -32,15 +32,13 @@
 | 3 | 天气从「不做」改为 **D10 做真实的** | 高德 `/v3/weather/weatherInfo` 已实测可用（4 天预报 + reporttime），不需要新依赖 |
 | 4 | 知识卡从 12 张扩到 **50–70 张 + BM25 检索**（D15–D17） | 12 张叫「卡片展示」，60 张才配叫检索；不引向量库 |
 | 5 | 新增 **自然语言单点改行程**（D18–D19，patch DSL） | 这是「上下文管理」最诚实的落点：LLM 只出 patch，代码执行 |
-| 6 | ~~旧链路摘除~~ → **保留旧链路**，只摘路由注册（可选） | 你的决定：先不删。见第 2 节的后果与缓解 |
+| 6 | **旧链路全删**（D3），`/api/poi/photo` 迁到 `v1` | 你的决定（12-02 改回）：删干净。配图接口迁成 `GET /api/v1/pois/{id}/photo`，前端只改一个 URL |
 | 7 | 前端视觉重做放在 **D11–D12**（上线前最后一步） | 按你的要求：功能齐了再统一美化 |
 | 8 | 提交信息改**中文**，推送你自己做 | 按你的要求 |
 
 ---
 
-## 2. 旧链路保留的后果与缓解（已决定不删）
-
-**你的决定（2026-12-02）：先不删旧链路。** 下面是判断依据和保留代价，未来想删随时可以。
+## 2. 旧链路删除清单（已决定全删，D3 执行）
 
 旧链路是**一个封闭子图**，只有三个旧路由能到达它，与 v1 链路零交集：
 
@@ -55,19 +53,31 @@ api/main.py
 └── api/routes/map.py   → services/amap_service
 ```
 
-**保留的三个代价**（都不影响功能，影响的是「别人怎么看你」）：
+**删除范围**（文件全删，不注释掉）：
 
-1. **`/api/poi/search`、`/api/poi/detail`、`/api/map/*` 会返回空**。`amap_service.py` 里每个方法都是 `return []` + `# TODO`，任何点开 `/docs` 试接口的人都会看到空数组。
-2. **镜像大、构建慢**：`hello-agents[protocols]`、`fastmcp`、`uv`、`huggingface_hub` 只服务这套旧代码，构建 6 分钟里大头是它们。
-3. **简历上不能写 MCP**：那处 `MCPTool` 是真的在跑（`uvx amap-mcp-server`），但返回结果从未被解析，属于「看起来有、实际没用」。
+- 路由：`api/routes/trip.py`、`api/routes/poi.py`、`api/routes/map.py`
+- Agent/服务：`agents/trip_planner_agent.py`、`services/context_builder.py`、`services/budget_calculator.py`、`services/price_normalizer.py`、`services/llm_service.py`、`services/amap_service.py`
+- 模型：`models/schemas.py`、`models/budget.py`、`models/mini.py`
+- 旧价格库：`db/repository.py`、`db/pool.py`、`db/init_db.py`、`db/schema.sql`
+- 测试：`test_plan_trip_parallel.py`、`test_budget_calculator.py`、`test_price_normalizer.py`、`test_repository_db.py`（约 30 条）
 
-**三个不动代码的缓解手段**（D3 里花 30 分钟就能做完）：
+**保留并迁移**：
 
-- **摘路由注册**：`main.py` 里不再 `include_router(trip/poi/map)`，文件全部保留。`/docs` 立刻干净，旧代码随时能挂回来，**不算删代码**。
-- **README 标注**：加一句「`app/api/routes/` 与 `agents/trip_planner_agent.py` 是 v1 之前的探索版本，未参与当前链路」。
-- **配图接口另行迁移**：`/api/poi/photo`（Unsplash）前端在用。如果想彻底不注册旧路由，就把它迁到 `GET /api/v1/pois/{id}/photo`（约 40 行），否则这两件事绑在一起。
+- `/api/poi/photo` 前端在用（`Result.vue` 景点配图）→ 迁成 `GET /api/v1/pois/{id}/photo`，只留 `services/unsplash_service.py`（2.4k，无重依赖）
+- `data/validate_zhenjiang.py`、`data/loader.py`、`dag/*`、`infra/*`、`llm/client.py` 全部保留（都在 v1 链路上）
 
-**如果以后改主意**：删除清单我已经列全并在 D3 记录里留档，恢复只需 revert 一个提交，2 小时内可完成。
+**连带收益**：
+
+| 项 | 变化 |
+|---|---|
+| 依赖 | `requirements.txt` 去掉 `hello-agents`、`fastmcp`、`uv`、`huggingface_hub` |
+| 镜像构建 | 约 6 分钟 → 2 分钟内（VM 上实测对比后记录） |
+| 「假 MCP」 | 一并消失，简历里不再有说错的风险 |
+| 测试数 | 126 → 约 96（删掉的是旧链路测试，D4 起重新增长） |
+
+**连带改动**：`api/main.py` 路由注册、`docker-compose.yml` 的 mysql init 挂载（D4 改指向 `schema_app.sql`）、`README` 旧链路描述、`frontend/src/views/Result.vue` 的配图 URL。
+
+**回退**：整个过程按文件分 2–3 个提交，出问题 `git revert` 即可，不需要记清单。
 
 
 ---
@@ -99,7 +109,7 @@ api/main.py
 | 天 | 日期 | 主题 | 关键产出 | 里程碑 |
 |---|---|---|---|---|
 | D2 | 12-03 三 | 数据收尾 | 14 行换成真实 POI + 质量门 | |
-| D3 | 12-04 四 | 住宿口径 + 旧路由摘注册 | 1 天行程不再收房费；`/docs` 不再露出空接口 | |
+| D3 | 12-04 四 | 旧链路全删 + 住宿口径 | 依赖瘦身、`/photo` 迁 v1、1 天行程不再收房费 | |
 | D4 | 12-05 五 | 持久化 | `schema_app.sql` + `TripStore` + 我的行程 API | |
 | D5 | 12-06 六 | 身份 + 分享 | 匿名 cookie、保存、只读分享页 | **M1** |
 | D6 | 12-07 日 | 导出 | ICS / CSV / 打印视图 | |
@@ -140,19 +150,18 @@ api/main.py
 
 ---
 
-### D3 · 12-04 四 · 住宿口径修复 + 旧路由摘注册（不删代码）〔6h〕
+### D3 · 12-04 四 · 旧链路全删 + 住宿口径修复 〔6h〕
 
 **交付物**
-- `DayPlanDraft.hotel_id` 改可空；夜晚数改 `max(days-1, 0)`；新增 blocking `HOTEL_REQUIRED_FOR_NIGHTS`（有住宿夜数却没订酒店要拦）
+- 按第 2 节的清单删除旧路由 / 旧 service / 旧 model / 旧价格库 + 4 个旧测试
+- 新增 `GET /api/v1/pois/{id}/photo`（承接 Unsplash 配图，前端 `Result.vue` 只改一个 URL）
+- `requirements.txt` 去掉 `hello-agents`、`fastmcp`、`uv`、`huggingface_hub`；VM 上重建镜像并记录构建耗时（预期 6 分钟 → 2 分钟内）
+- `DayPlanDraft.hotel_id` 改可空；夜晚数改 `max(days-1, 0)`；新增 blocking `HOTEL_REQUIRED_FOR_NIGHTS`
 - Planner prompt 说明「1 天行程不必订酒店」；`render_trip` / 前端 / eval 期望同步
-- **旧链路按你的决定保留**：`main.py` 不再 `include_router(trip/poi/map)`（文件一个不删，30 分钟内可随时挂回）
-  - 若你不想动 `photo` 接口，就保留 `poi` 路由注册，只摘 `trip` 和 `map`（这两个是纯死代码）
-  - README 加一句「`api/routes/`、`agents/trip_planner_agent.py` 为 v1 之前的探索版本，未参与当前链路」
-- `requirements.txt` 暂不动（`hello-agents` 留在里面），只在文档里记一笔「镜像可瘦身 3 分钟」的欠账
 
-**验收**：`pytest` 全绿；`/docs` 只剩 v1 接口；VM 上生成一次 1 天行程，总额下降且没有酒店行。
+**验收**：`pytest` 全绿（条数下降是预期的，约 96）；`/docs` 只剩 v1 接口；VM 重建后 `/health` 正常、配图能出、1 天行程总额下降且无酒店行。
 
-**你评审**：1 天行程「不订酒店」是否符合你的产品预期；摘注册后前端是否一切正常（我会跑一遍首页 → 生成 → 结果页）。
+**你评审**：删完的 `/docs` 接口列表是否清爽；1 天行程「不订酒店」是否符合你的产品预期。
 
 ---
 
@@ -242,15 +251,14 @@ api/main.py
 - 排期建议：雨天优先 `indoor=1` 的景点；结果页显示「预报更新于 12-11 11:04」
 - 评测：把天气快照进 case，保证可复现（否则每次跑结果都不一样）
 
-**你评审**：超出 4 天窗口时的文案（「暂无预报」会不会显得功能没做完，需要你定调）。
+**文案已定（12-02）**：出行日超出预报窗口时显示「**暂无预报**」，不编造、不回退假数据，也不假装成气候预测；UI 加一行说明「高德预报仅覆盖未来 4 天，出发前 3 天再来查看」。
 
 **为什么不用付费延长预报**（你问过，结论：高德付费解决不了）
 
 - 高德天气 API 的预报**固定 4 天**，这是产品能力上限；付费买到的是**配额与商用授权**（免费 5000 次/月，超出后按次购买），不是更长的预报。
 - 要 7–30 天预报只能换源：和风天气支持最多 30 天逐日，按量计费（约 0.01 元/次，参考价 665 元/月档），不提供免费额度；心知、彩云类似。
 - 但**更长的预报不等于更可信**：3 天内准确率尚可，7 天明显衰减，10 天以上接近气候概率。旅行规划常提前 1–4 周，买 15 天等于买「更长的假精度」，和「可信」定位冲突。
-- 推荐做法（D10 实现）：窗口内给真实预报并标注 `reporttime`；窗口外给「历史同期气候 + 出发前 3 天再看」的提示。
-- 若你坚持要更长：只在超出 4 天时调用和风（双源），成本极低，但多一个 Key、多一种失败模式、评测也要多存一份快照。**我不推荐，但可以做**。
+- 因此**不做双源、不做长预报**：窗口内真预报 + 窗口外「暂无预报」。
 
 ---
 
@@ -404,7 +412,7 @@ api/main.py
 | 风险 | 影响 | 应对 |
 |---|---|---|
 | 每天 6h 仍不够 | 里程碑延期 | D12 是缓冲日；再不够先砍 D19 的评测深度，不砍 D13/D14 |
-| **旧链路保留** | `/docs` 露出返回空的死接口，面试时容易被追问 | D3 摘掉路由注册 + README 标注；不写「MCP」；必要时 2 小时可全面删除 |
+| **旧链路删除** | 删漏导致运行时报 ImportError / 配图接口漏迁 | 按文件分 2–3 个提交；删完跑全量 `pytest` + 容器重建 + 生成一次 + 首页配图检查；出问题 `git revert` |
 | critic 无收益 | 白花 token 与延迟 | D8 的对比评测是硬门槛，无提升就默认关闭并写清 |
 | 天气超出 4 天窗口 | 用户以为功能坏了 | 明确「暂无预报」，并在 UI 说明预报范围 |
 | 知识卡内容出错 | 可信度受损 | 每张卡必须带来源；你抽检；宁可少写 |
@@ -443,4 +451,5 @@ api/main.py
 | v2 | 2026-12-01 | 14 天每日计划；砍多城市与真天气；数据可信化、持久化、导出、分享、预算重排、上线 |
 | v2.2 | 2026-12-01 | 新增 D0 staging；facts 留 CSV、trips 进 MySQL 的分割线 |
 | v3 | 2026-12-02 | 每天 6h、18 个工作日；新增旧链路摘除、repair+critic 双节点、真实天气、前端重做、知识检索、自然语言改行程；先上线再迭代；提交改中文 |
-| v3.1 | 2026-12-02 | 按你的决定：**不删旧链路**，D3 改为「住宿口径 + 摘路由注册」；补充「高德付费不能延长预报、换源到 30 天也不可信」的结论 |
+| v3.1 | 2026-12-02 | ~~保留旧链路，D3 改为摘路由注册~~（当日即被 v3.2 覆盖） |
+| v3.2 | 2026-12-02 | 改为**全删旧链路**，`/api/poi/photo` 迁到 `/api/v1/pois/{id}/photo`；天气超窗文案定为「暂无预报」；明确不做双源长预报 |
