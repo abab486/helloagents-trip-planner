@@ -106,12 +106,13 @@ def test_three_day_plan_is_valid():
 
 
 # 超预算只标记、不拦截：validation 照样 passed，只有 budget.over_budget > 0。
-# （顺带这条例子里含一晚"不存在的房费"——nights = max(days-1, 1)）
+# 注：D3 之前这里用 300 元，能"超"是因为 1 天行程错误地收了一晚房费（200 元）。
+# 修好住宿口径后 1 天行程只有门票+三餐+市内交通（约 204 元），所以预算要压到 150 才真的超。
 def test_one_day_over_budget_is_flagged_but_plan_is_still_valid():
-    result = run_walking_skeleton(make_request(days=1, budget=300, end_date="2026-11-01"))
+    result = run_walking_skeleton(make_request(days=1, budget=150, end_date="2026-11-01"))
     assert result.validation.passed is True
     assert result.budget.over_budget > 0
-    assert result.budget.total > 300
+    assert result.budget.total > 150
 
 
 # _eligible 的第一道门槛：A004 镇江博物馆周一闭馆（closed_day=0），
@@ -144,3 +145,31 @@ def test_elderly_request_avoids_high_walking_attractions():
         for attraction in day.attractions
     ]
     assert max(levels) <= 2
+
+
+# ---------------------------------------------------------------------------
+# 住宿口径（D3）：一日游不收房费，多日游按 N-1 晚收
+# ---------------------------------------------------------------------------
+def _hotel_lines(result):
+    return [line for line in result.budget.lines if line.category == "hotel"]
+
+
+def test_one_day_trip_has_no_hotel_and_no_room_charge():
+    result = run_walking_skeleton(
+        make_request(days=1, budget=400, end_date="2026-11-01")
+    )
+    assert result.validation.passed is True
+    assert all(day.hotel is None for day in result.days)
+    assert _hotel_lines(result) == []
+    # 一日游的成本只剩门票 + 三餐 + 市内交通
+    assert result.budget.total < 400
+
+
+def test_two_day_trip_pays_exactly_one_night():
+    result = run_walking_skeleton(make_request(days=2, budget=900))
+    assert len(_hotel_lines(result)) == 1
+
+
+def test_three_day_trip_pays_exactly_two_nights():
+    result = run_walking_skeleton(make_request(days=3, budget=1500))
+    assert len(_hotel_lines(result)) == 2

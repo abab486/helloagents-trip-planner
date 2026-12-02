@@ -31,7 +31,7 @@ SYSTEM_PROMPT = """你是镇江行程规划器。
 3. 每天安排 2–3 个景点，优先覆盖 must_see=true 的景点。
 4. 不要安排 closed_days 包含当天星期几的景点（0=周一，6=周日）。
 5. 每天必须包含 breakfast / lunch / dinner 三餐，餐厅必须提供对应餐型。
-6. 每天必须有一个酒店 ID，且来自候选酒店。
+6. 住宿：多于 1 天的行程，除最后一天外每天都要有 hotel_id（且来自候选酒店）；1 天行程 hotel_id 用 null。
 7. 不要输出名称、地址、价格、坐标、营业时间；这些字段由代码填充。
 8. 不要输出 Markdown、解释、注释、代码围栏；只输出一个 JSON 对象。
 
@@ -295,7 +295,11 @@ class PlannerAgent:
                         f"{attraction_id} 在 {day.date} 闭馆，请换一个景点"
                     )
 
-            if day.hotel_id not in hotel_ids:
+            if day.hotel_id is None:
+                # 最后一晚不需要住宿，所以「最后一天」允许为空
+                if day_index < len(plan.days):
+                    raise ValueError(f"第 {day_index} 天需要住宿，但缺少 hotel_id")
+            elif day.hotel_id not in hotel_ids:
                 raise ValueError(f"未知酒店 ID: {day.hotel_id}")
 
             meal_types = {meal.type for meal in day.meals}

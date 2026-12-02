@@ -375,11 +375,11 @@ function buildRecalculatePlan(): RecalculatePlan {
   if (!tripData.value) throw new Error('缺少行程数据')
   return {
     days: tripData.value.days.map((day) => {
-      if (!day.hotel?.id) throw new Error(`第 ${day.day_index + 1} 天缺少酒店，无法重算`)
       return {
         date: day.date,
         attraction_ids: day.attractions.map((item) => item.id),
-        hotel_id: day.hotel.id,
+        // 1 天行程没有酒店，这里传 null；多日行程后端会用 HOTEL_REQUIRED_FOR_NIGHTS 拦下
+        hotel_id: day.hotel?.id ?? null,
         meals: day.meals.map((meal) => ({
           type: meal.type,
           restaurant_id: meal.restaurant_id

@@ -120,6 +120,7 @@ def test_missing_meal_is_blocking():
     assert any(issue.code == "MISSING_MEAL" for issue in result.issues)
 
 
+
 # 超预算不破坏恒等式：total 仍等于四项之和，
 # over_budget 恰好等于 total - limit（这条由 BudgetReport 的 model_validator 兜底）
 def test_budget_over_limit_keeps_identity():
@@ -133,3 +134,80 @@ def test_budget_over_limit_keeps_identity():
     assert report.total == sum(line.amount for line in report.lines)
     assert report.over_budget > 0
     assert report.over_budget == report.total - 300
+
+
+# ---------------------------------------------------------------------------
+# 住宿口径（D3）：1 天行程不该收房费，多日行程缺酒店要被拦
+# ---------------------------------------------------------------------------
+def one_day_request() -> TripRequest:
+    return TripRequest(
+        city="镇江",
+        start_date="2026-11-01",
+        end_date="2026-11-01",
+        travel_days=1,
+        transportation="公共交通",
+        accommodation="经济型酒店",
+        preferences=["历史文化"],
+    )
+
+
+def one_day_plan(hotel_id: str | None = None) -> dict:
+    return {
+        "days": [
+            {
+                "date": "2026-11-01",
+                "attraction_ids": ["A001", "A002"],
+                "hotel_id": hotel_id,
+                "meals": [
+                    {"type": "breakfast", "restaurant_id": "R004"},
+                    {"type": "lunch", "restaurant_id": "R002"},
+                    {"type": "dinner", "restaurant_id": "R008"},
+                ],
+                "transport_mode": "公共交通",
+                "theme": "历史文化",
+            }
+        ]
+    }
+
+
+# 1 天行程：没有酒店也合法，而且预算里不能出现房费
+def test_one_day_plan_without_hotel_passes_and_has_no_hotel_line():
+    facts = load_facts("2026-11-01", 1)
+    request = one_day_request()
+    plan = PlanDraft.model_validate(one_day_plan(hotel_id=None))
+
+    result = validate_plan(plan, facts, request)
+    report = budget_plan(plan, facts, request)
+
+    assert result.passed is True, [issue.code for issue in result.issues]
+    assert not any(issue.code == "HOTEL_REQUIRED_FOR_NIGHTS" for issue in result.issues)
+    assert all(line.category != "hotel" for line in report.lines)
+    assert report.total == sum(line.amount for line in report.lines)
+
+
+# 多日行程的第一晚必须有酒店，否则就是「住哪」没答案
+def test_multi_day_missing_hotel_is_blocking():
+    facts = load_facts("2026-11-01", 2)
+    data = valid_plan()
+    data["days"][0]["hotel_id"] = None
+    plan = PlanDraft.model_validate(data)
+
+    result = validate_plan(plan, facts, make_request())
+
+    assert result.passed is False
+    assert any(issue.code == "HOTEL_REQUIRED_FOR_NIGHTS" for issue in result.issues)
+
+
+# 最后一晚不用住，所以最后一天允许不填酒店；房费仍然只算 1 晚
+def test_last_day_may_skip_hotel():
+    facts = load_facts("2026-11-01", 2)
+    data = valid_plan()
+    data["days"][1]["hotel_id"] = None
+    plan = PlanDraft.model_validate(data)
+
+    result = validate_plan(plan, facts, make_request())
+    report = budget_plan(plan, facts, make_request())
+
+    assert result.passed is True, [issue.code for issue in result.issues]
+    hotel_lines = [line for line in report.lines if line.category == "hotel"]
+    assert len(hotel_lines) == 1

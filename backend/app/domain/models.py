@@ -322,12 +322,14 @@ class MealChoice(BaseModel):
     restaurant_id: str
 
 
-# 一天：1–4 个景点、1 个酒店、1–4 顿饭
+# 一天：1–4 个景点、0–1 个酒店、1–4 顿饭
 # 这里的 min/max 只是防模型输出离谱数量，不表达业务规则
 class DayPlanDraft(BaseModel):
     date: str
     attraction_ids: list[str] = Field(min_length=1, max_length=4)
-    hotel_id: str = Field(min_length=1)
+    # 1 天行程不需要住宿，所以允许为空；
+    # 多日行程的「前 N-1 天必须有酒店」由 validate_plan 的 HOTEL_REQUIRED_FOR_NIGHTS 保证
+    hotel_id: str | None = None
     # max_length=4 但没查餐型是否重复：两个 lunch 也能过，这个洞在 planner 层也没补上
     meals: list[MealChoice] = Field(min_length=1, max_length=4)
     transport_mode: str = "公共交通"

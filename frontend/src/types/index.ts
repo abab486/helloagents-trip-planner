@@ -139,7 +139,8 @@ export interface RecalculatePlan {
   days: Array<{
     date: string
     attraction_ids: string[]
-    hotel_id: string
+    // 1 天行程没有住宿，允许为 null；多日行程缺酒店会被后端拦下
+    hotel_id: string | null
     meals: Array<{ type: string; restaurant_id: string }>
     transport_mode: string
     theme: string

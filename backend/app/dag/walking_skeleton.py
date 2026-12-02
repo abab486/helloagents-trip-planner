@@ -137,7 +137,9 @@ def fake_plan(request: TripRequest, facts: Facts) -> PlanDraft:
     计划里只有 ID，名称/门票等事实由后续节点展开。
     """
     dates = _date_list(request.start_date, request.travel_days)
-    hotel = _choose_hotel(request, facts)
+    # 1 天行程不过夜，不订酒店；规则基线和 LLM 用同一套口径
+    nights = max(request.travel_days - 1, 0)
+    hotel = _choose_hotel(request, facts) if nights > 0 else None
     selected: set[str] = set()
     days: list[DayPlanDraft] = []
 
@@ -176,7 +178,8 @@ def fake_plan(request: TripRequest, facts: Facts) -> PlanDraft:
         meals: list[MealChoice] = []
         used_today: set[str] = set()
         for meal_type in MEAL_TYPES:
-            area = hotel.area if meal_type == "breakfast" else anchor.area
+            # 早餐通常在酒店附近；一天行程没有酒店，就按当天第一个景点所在区找
+            area = hotel.area if (meal_type == "breakfast" and hotel) else anchor.area
             restaurant = _choose_restaurant(meal_type, area, facts, used_today)
             meals.append(MealChoice(type=meal_type, restaurant_id=restaurant.id))
 
@@ -185,7 +188,7 @@ def fake_plan(request: TripRequest, facts: Facts) -> PlanDraft:
             DayPlanDraft(
                 date=current.isoformat(),
                 attraction_ids=[anchor.id, second.id],
-                hotel_id=hotel.id,
+                hotel_id=hotel.id if hotel else None,
                 meals=meals,
                 transport_mode=_transport_mode(request.transportation),
                 theme=theme,
@@ -231,6 +234,8 @@ def validate_plan(
 ) -> ValidationResult:
     result = ValidationResult()
     expected_dates = [item.isoformat() for item in _date_list(request.start_date, request.travel_days)]
+    # 住宿夜数：1 天行程 0 晚，N 天行程 N-1 晚
+    nights = max(request.travel_days - 1, 0)
 
     if len(plan.days) != request.travel_days:
         result.add(
@@ -292,10 +297,19 @@ def validate_plan(
                 target=target,
             )
 
-        if facts.hotel_by_id(day.hotel_id) is None:
+        # 有酒店的夜晚必须真的能查到；前 nights 天没有酒店则直接拦下。
+        # 放开「酒店可空」是为了 1 天行程，不是为了放宽多日行程。
+        if day.hotel_id is not None:
+            if facts.hotel_by_id(day.hotel_id) is None:
+                result.add(
+                    "UNKNOWN_HOTEL",
+                    f"酒店 ID 不存在: {day.hotel_id}",
+                    target=f"{target}.hotel_id",
+                )
+        elif index < nights:
             result.add(
-                "UNKNOWN_HOTEL",
-                f"酒店 ID 不存在: {day.hotel_id}",
+                "HOTEL_REQUIRED_FOR_NIGHTS",
+                f"第 {index + 1} 晚需要住宿（共 {nights} 晚），但没有安排酒店",
                 target=f"{target}.hotel_id",
             )
 
@@ -383,10 +397,13 @@ def budget_plan(
                 )
             )
 
-    nights = max(request.travel_days - 1, 1)
+    nights = max(request.travel_days - 1, 0)
     hotel_ids = [day.hotel_id for day in plan.days]
     for index in range(nights):
         hotel_id = hotel_ids[min(index, len(hotel_ids) - 1)]
+        if not hotel_id:
+            # 校验器已经用 HOTEL_REQUIRED_FOR_NIGHTS 拦下；这里不编一条默认房费
+            continue
         hotel = facts.hotel_by_id(hotel_id)
         if hotel is None:
             lines.append(
@@ -484,7 +501,7 @@ def render_trip(context: TripContext) -> TripResult:
                 )
             )
 
-        hotel = facts.hotel_by_id(day.hotel_id)
+        hotel = facts.hotel_by_id(day.hotel_id) if day.hotel_id else None
         hotel_view = (
             HotelView(
                 id=hotel.id,
