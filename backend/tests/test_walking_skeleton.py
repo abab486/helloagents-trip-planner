@@ -45,14 +45,18 @@ def test_loader_builds_facts():
 
 # 基准行程：结构合法、不超预算、四项之和等于 total（预算恒等）、
 # 景点不重复、每天 2–3 个、三餐齐全
+#
+# 预算从 800 提到 900：D2 把占位餐厅换成真实店后，人均从「编的 20–70」变成
+# 高德上真实的人均（永安鱼庄 98、美华镇江宴 193），同一份规则行程从 645 涨到 837。
+# 这不是回归，而是数据变真了；「800 会超多少」这种问题由 eval 与 D7 的预算修复覆盖。
 def test_two_day_plan_is_valid_and_budget_balanced():
-    result = run_walking_skeleton(make_request(days=2, budget=800))
+    result = run_walking_skeleton(make_request(days=2, budget=900))
 
     assert len(result.days) == 2
     assert result.validation.passed is True
     assert result.budget.over_budget == 0
     assert result.budget.total == sum(line.amount for line in result.budget.lines)
-    assert result.budget.budget_limit == 800
+    assert result.budget.budget_limit == 900
 
     ids = [
         attraction.id

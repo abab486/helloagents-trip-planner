@@ -1,13 +1,13 @@
-id,name,meal_types,area,avg_price,tags,lat,lng,source_url,last_verified,note
-R001,宴春酒楼(大市口店),breakfast|lunch|dinner,京口区,80,镇江菜|肴肉|早茶,32.203014,119.454332,https://www.amap.com/place/B0KUZ5O0K8,2026-12-01,参考价，需核实
-R002,邵顺兴锅盖面(金山宝地店),breakfast|lunch,润州区,25,锅盖面|面食,32.213187,119.417633,https://www.amap.com/place/B0FFIRXH8K,2026-12-01,参考价，需核实
-R003,李嫂锅盖面(西津渡店),breakfast|lunch,润州区,25,锅盖面|面食,32.213939,119.429049,https://www.amap.com/place/B0FFF2SNCD,2026-12-01,参考价，需核实
-R004,大华面馆,breakfast|lunch,润州区,20,锅盖面|面食,32.211320,119.438817,https://www.amap.com/place/B0FFF9TE17,2026-12-01,参考价，需核实
-R005,老宴春(西津渡店),lunch|dinner,润州区,90,镇江菜|肴肉,32.213792,119.436023,https://www.amap.com/place/B01FF00XX5,2026-12-01,参考价，需核实
-R006,镇江菜馆(示例),lunch|dinner,京口区,70,镇江菜|本地菜,32.2040,119.4500,https://you.ctrip.com/,2026-10-27,名称与价格为示例，待核实
-R007,江南饭店(示例),lunch|dinner,润州区,100,镇江菜|宴请,32.2130,119.4400,https://you.ctrip.com/,2026-10-27,名称与价格为示例，待核实
-R008,西津渡茶楼(示例),lunch|dinner,润州区,60,茶点|小吃,32.2160,119.4380,https://you.ctrip.com/,2026-10-27,名称与价格为示例，待核实
-R009,句容茅山农家菜(示例),lunch|dinner,句容市,70,农家菜|本地菜,31.7900,119.3000,https://you.ctrip.com/,2026-10-27,名称与价格为示例，待核实
-R010,扬中河豚馆(示例),lunch|dinner,扬中市,150,河豚|江鲜,32.2400,119.8200,https://you.ctrip.com/,2026-10-27,名称与价格为示例，河豚需按季节核实
-R011,丹阳眼镜城快餐(示例),breakfast|lunch,丹阳市,20,快餐|简餐,31.9900,119.5800,https://you.ctrip.com/,2026-10-27,名称与价格为示例，待核实
-R012,镇江锅盖面博物馆餐厅(示例),breakfast|lunch,润州区,30,锅盖面|小吃,32.1900,119.4600,https://you.ctrip.com/,2026-10-27,名称与价格为示例，待核实
+id,name,meal_types,area,avg_price,tags,lat,lng,source_url,last_verified,note,open_hours
+R001,宴春酒楼(大市口店),breakfast|lunch|dinner,京口区,80,镇江菜|肴肉|早茶,32.203014,119.454332,https://www.amap.com/place/B0KUZ5O0K8,2026-12-01,参考价，需核实,
+R002,邵顺兴锅盖面(金山宝地店),breakfast|lunch,润州区,25,锅盖面|面食,32.213187,119.417633,https://www.amap.com/place/B0FFIRXH8K,2026-12-01,参考价，需核实,
+R003,李嫂锅盖面(西津渡店),breakfast|lunch,润州区,25,锅盖面|面食,32.213939,119.429049,https://www.amap.com/place/B0FFF2SNCD,2026-12-01,参考价，需核实,
+R004,大华面馆,breakfast|lunch,润州区,20,锅盖面|面食,32.211320,119.438817,https://www.amap.com/place/B0FFF9TE17,2026-12-01,参考价，需核实,
+R005,老宴春(西津渡店),lunch|dinner,润州区,90,镇江菜|肴肉,32.213792,119.436023,https://www.amap.com/place/B01FF00XX5,2026-12-01,参考价，需核实,
+R006,永安鱼庄·镇江菜(东吴路总店),lunch|dinner,京口区,98,镇江菜,32.215135,119.469001,https://www.amap.com/place/B01FF012HR,2026-12-02,人均来自高德 98.00，核实于 2026-12-02,"周一至周日 11:00-14:00,17:00-21:30"
+R007,美华镇江宴,lunch|dinner,润州区,193,宴请,32.213632,119.435459,https://www.amap.com/place/B0FFF5UXBB,2026-12-02,人均来自高德 193.00，核实于 2026-12-02,"周一至周日 11:00-13:30,17:00-20:30 2026-05-01至2026-05-05 周一至周日 11:00-14:00,17:00-20:30"
+R008,茶肆(西津渡店),lunch|dinner,润州区,64,茶点,32.215160,119.430335,https://www.amap.com/place/B01FF0OGAH,2026-12-02,人均来自高德 64.00，核实于 2026-12-02,周一至周日 09:00-24:00
+R009,梅记缘土菜馆(万福山庄店),lunch|dinner,句容市,50,农家菜,31.786792,119.301643,https://www.amap.com/place/B0H0CDXW73,2026-12-02,人均来自高德 50.00，核实于 2026-12-02,周一至周日 08:00-22:00
+R010,广德河豚馆,lunch|dinner,扬中市,269,河豚,32.233886,119.814304,https://www.amap.com/place/B01FF0OGAY,2026-12-02,人均来自高德 269.00，核实于 2026-12-02,"周一至周日 10:00-14:00,16:00-21:00"
+R011,张嫂子镇江锅盖面(丹阳店),breakfast|lunch,丹阳市,29,锅盖面,32.005906,119.594645,https://www.amap.com/place/B0JGR54VUF,2026-12-02,人均来自高德 29.00，核实于 2026-12-02,"周一至周日 06:00-14:00,17:00-20:00"
+R012,镇南锅盖面馆(解放路店),breakfast|lunch,润州区,29,锅盖面,32.192258,119.458135,https://www.amap.com/place/B01FF01V0K,2026-12-02,人均来自高德 29.00，核实于 2026-12-02,周一至周日 06:00-14:30

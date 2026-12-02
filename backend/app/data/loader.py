@@ -137,6 +137,7 @@ def _load_restaurants(data_dir: Path) -> list[RestaurantCandidate]:
                 area=row["area"].strip(),
                 avg_price=_to_int(row.get("avg_price", "0")),
                 tags=_split(row.get("tags", "")),
+                open_hours=row.get("open_hours", "").strip(),
                 lat=_to_float(row.get("lat", "0")),
                 lng=_to_float(row.get("lng", "0")),
                 source_url=row.get("source_url", "").strip(),

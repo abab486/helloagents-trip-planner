@@ -205,6 +205,9 @@ class RestaurantCandidate(BaseModel):
     area: str
     avg_price: int = Field(ge=0)
     tags: list[str] = Field(default_factory=list)
+    # 高德营业时间原文，用来核验「这家店到底能不能吃这一餐」；
+    # 老数据可能为空，空表示未核实，不等于不营业
+    open_hours: str = ""
     lat: float
     lng: float
     source_url: str = ""
