@@ -7,7 +7,6 @@ from ..config import get_settings, validate_config, print_config
 from ..infra.logging import configure_logging
 from ..services.trip_service import TripService, get_trip_service
 from .middleware import request_id_middleware
-from .routes import trip, poi, map as map_routes
 from .v1.router import router as v1_router
 
 # 获取配置
@@ -34,11 +33,8 @@ app.add_middleware(
 )
 app.middleware("http")(request_id_middleware)
 
-# 注册路由
+# 注册路由：v1 是当前唯一链路，旧链路已在 D3 移除
 app.include_router(v1_router, prefix="/api")
-app.include_router(trip.router, prefix="/api")
-app.include_router(poi.router, prefix="/api")
-app.include_router(map_routes.router, prefix="/api")
 
 
 @app.on_event("startup")

@@ -39,22 +39,29 @@ Planner 只选 ID，代码展开事实、校验约束、计算预算。
 
 ---
 
-## 主链路 vs 旧链路
+## 主链路 vs 已删除的旧链路
 
-项目经历过一次架构收敛，面试时建议主动讲清楚，而不是把两套混在一起。
+项目经历过一次架构收敛。**旧链路已在 2026-12-02 完整删除**（不是隐藏、不是开关），
+现在仓库里只有一条链路，评审时不用再区分"哪套在跑"。
 
-| 链路 | 用途 | 关键类/文件 |
+| 链路 | 状态 | 说明 |
 |---|---|---|
-| **v1 主链路** | 当前 API 使用 | `api/v1` → `TripService` → `DAGExecutor` → `PlannerAgent` + CSV |
-| **旧三 Agent 原型** | 历史/对照，已合并保留 | `MultiAgentTripPlanner`、`AmapService`、旧 `api/routes/trip.py` |
-| **旧 MySQL 价格库** | 原型阶段预算 | `BudgetCalculator`、`PriceRepository`、`price_normalizer` |
+| **v1 主链路** | 唯一在用的链路 | `api/v1` → `TripService` → `DAGExecutor` → `PlannerAgent` + CSV |
+| 旧三 Agent 原型（`MultiAgentTripPlanner`、`AmapService`、`api/routes/trip.py`） | 已删除 | 依赖 `hello-agents`，用 MCP 取高德数据，返回结果未解析 |
+| 旧 MySQL 价格库（`BudgetCalculator`、`PriceRepository`、`price_normalizer`） | 已删除 | 被「按 ID 查 CSV」取代 |
 
-当前 v1 的核心变化：
+删除带来的直接变化：
 
-- Planner 从“写名称/价格”收敛为“只输出 ID”；
-- 预算从“LLM 估算 + 名称匹配”收敛为“代码按 ID 查价”；
-- 数据从“高德 MCP 取数”收敛为“本地 CSV + 稳定 ID”；
-- 失败从“默认提示兜底”收敛为“明确失败/降级，不返回假行程”。
+- 依赖从 20 个降到 12 个，`hello-agents` / `fastmcp` / `uv` / `huggingface_hub` / `DBUtils` 全部移除；
+- `/docs` 里只剩 v1 接口（旧接口曾返回空数组）；
+- 景点配图迁到 `GET /api/v1/pois/{id}/photo`。
+
+当前 v1 的核心设计：
+
+- Planner 从"写名称/价格"收敛为"只输出 ID"；
+- 预算从"LLM 估算 + 名称匹配"收敛为"代码按 ID 查价"；
+- 数据从"高德 MCP 取数"收敛为"本地 CSV + 稳定 ID"（离线校准，见 `backend/app/data/tools/`）；
+- 失败从"默认提示兜底"收敛为"明确失败/降级，不返回假行程"。
 
 ---
 
@@ -264,7 +271,7 @@ VITE_AMAP_WEB_JS_KEY=你的高德 JS API Key
 VITE_AMAP_SECURITY_JS_CODE=你的高德安全密钥
 ```
 
-> v1 核心链路不依赖高德；`AMAP_API_KEY` 只影响旧地图/MCP 路由。
+> v1 链路不依赖高德服务；`AMAP_API_KEY` 只用于离线的数据集校准工具（`backend/app/data/tools/`）。前端地图用的是 `VITE_AMAP_*` 这两个 JS Key。
 
 ---
 
@@ -274,6 +281,7 @@ VITE_AMAP_SECURITY_JS_CODE=你的高德安全密钥
 |---|---|---|
 | `POST` | `/api/v1/trips` | 生成行程，支持 `Idempotency-Key` |
 | `POST` | `/api/v1/trips/{trip_id}/recalculate` | 编辑后重算预算 |
+| `GET` | `/api/v1/pois/{poi_id}/photo` | 景点配图（Unsplash，失败降级为 null） |
 | `GET` | `/api/v1/graph` | 返回 DAG Mermaid |
 | `GET` | `/api/v1/health` | 健康检查 |
 | `GET` | `/health` | 根健康检查 |
@@ -485,9 +493,9 @@ LangGraph 的 checkpoint/streaming 对这个项目不是刚需。
 - 地图需要 `VITE_AMAP_WEB_JS_KEY` 和 `VITE_AMAP_SECURITY_JS_CODE`；未配置时只影响地图/路线，不影响文字行程。
 - 编辑模式当前只支持删除景点；换酒店/换餐厅留给后续。
 - 26.7% 的评测 case 超预算，后续可加“预算内二次规划/替换建议”。
-- 旧 `/api/trip/plan` 仍保留用于回滚；新前端走 `/api/v1`。
+- 旧链路（`/api/trip/plan`、`/api/poi/*`、`/api/map/*`）已于 2026-12-02 全部删除；配图接口迁到 `/api/v1/pois/{id}/photo`。
 - 未配置 Redis 时使用单进程 MemoryCache；多 worker 部署需要 Redis。
-- `feature/zhenjiang-dag` 的三 Agent 并行原型已合并保留，但不在 v1 主链路。
+- `feature/zhenjiang-dag` 的三 Agent 并行原型只存在于 git 历史中，不在当前代码里。
 
 ---
 

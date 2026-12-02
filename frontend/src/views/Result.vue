@@ -434,21 +434,24 @@ function mealLabel(type: string): string {
 
 async function loadPhotos() {
   if (!tripData.value) return
-  const names = Array.from(
-    new Set(
-      tripData.value.days.flatMap((day) => day.attractions.map((item) => item.name))
-    )
-  )
+  // 配图接口按景点 ID 取（D3 起是 /api/v1/pois/{id}/photo），
+  // 这里保留「按名字缓存」，因为模板里取图用的是 name
+  const idByName = new Map<string, string>()
+  for (const day of tripData.value.days) {
+    for (const item of day.attractions) {
+      idByName.set(item.name, item.id)
+    }
+  }
   await Promise.allSettled(
-    names.map(async (name) => {
+    Array.from(idByName.entries()).map(async ([name, id]) => {
       try {
         const response = await fetch(
-          `${API_BASE_URL}/api/poi/photo?name=${encodeURIComponent(name)}`
+          `${API_BASE_URL}/api/v1/pois/${encodeURIComponent(id)}/photo`
         )
         if (!response.ok) return
         const payload = await response.json()
-        if (payload?.success && payload?.data?.photo_url) {
-          photos.value[name] = payload.data.photo_url
+        if (payload?.photo_url) {
+          photos.value[name] = payload.photo_url
         }
       } catch {
         // Photo is optional; the gradient placeholder is fine.

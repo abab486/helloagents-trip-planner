@@ -1,4 +1,4 @@
-"""v1 接口：生成行程、重算、取 DAG 图、健康检查。
+"""v1 接口：生成行程、重算、取 DAG 图、健康检查、景点配图。
 
 这一层很薄：取 IP、把 service 抛的异常翻译成 HTTP 状态码、拼响应壳。
 业务逻辑全在 services/trip_service.py，这里不做任何计算。
@@ -6,9 +6,13 @@
 
 from __future__ import annotations
 
+import csv
+from functools import lru_cache
+
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
 
 from ...agents.planner import PlannerError
+from ...data.zhenjiang import DATA_DIR
 from ...domain.models import TripRequest
 from ...infra.logging import get_logger, get_request_id
 from ...llm.client import LLMConfigError
@@ -20,6 +24,7 @@ from ...services.trip_service import (
     TripService,
     get_trip_service,
 )
+from ...services.unsplash_service import get_unsplash_service
 from .schemas import RecalculateRequest, TripPlanResponse
 
 logger = get_logger(__name__)
@@ -161,3 +166,30 @@ async def health(
     service: TripService = Depends(get_trip_service),
 ) -> dict:
     return service.health()
+
+
+# 景点 ID -> 名称。直接读 CSV，不经过 load_facts：
+# 配图接口不该为了一个名字去跑整套数据集校验（那是有 365 条规则的重活）
+@lru_cache(maxsize=1)
+def _attraction_names() -> dict[str, str]:
+    with (DATA_DIR / "attractions.csv").open(encoding="utf-8", newline="") as handle:
+        return {row["id"]: row["name"] for row in csv.DictReader(handle)}
+
+
+# 景点配图：承接原 /api/poi/photo（D3 把旧链路删了，这个能力搬进 v1）
+# Unsplash 挂了只降级成 null，不影响行程正文
+@router.get("/pois/{poi_id}/photo", summary="获取景点配图")
+async def get_poi_photo(poi_id: str) -> dict[str, str | None]:
+    name = _attraction_names().get(poi_id)
+    if not name:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "POI_NOT_FOUND", "message": f"景点不存在: {poi_id}"},
+        )
+    photo_url: str | None = None
+    try:
+        service = get_unsplash_service()
+        photo_url = service.get_photo_url(f"{name} China landmark") or service.get_photo_url(name)
+    except Exception as exc:  # noqa: BLE001 - 配图失败不影响主流程
+        logger.warning("配图查询失败 %s: %s", poi_id, exc)
+    return {"poi_id": poi_id, "name": name, "photo_url": photo_url}
