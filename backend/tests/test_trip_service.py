@@ -5,6 +5,7 @@ import asyncio
 import pytest
 
 from app.infra.cache import MemoryCache
+from app.db.trip_store import MemoryTripStore
 from app.services.trip_service import (
     PlanValidationError,
     RateLimitExceeded,
@@ -20,6 +21,8 @@ def make_service(planner=None, rate_limit=100):
     return TripService(
         planner=planner or FakePlanner(),
         cache=MemoryCache(),
+        # 显式注入内存 store：否则本地跑测试会连上真 MySQL 并写行
+        store=MemoryTripStore(),
         rate_limit_per_minute=rate_limit,
     )
 

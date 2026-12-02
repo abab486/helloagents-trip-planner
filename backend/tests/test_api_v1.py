@@ -13,6 +13,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 import pytest  # noqa: E402
 
 from app.api.main import app  # noqa: E402
+from app.db.trip_store import MemoryTripStore  # noqa: E402
 from app.infra.cache import MemoryCache  # noqa: E402
 from app.services.trip_service import TripService, get_trip_service  # noqa: E402
 from tests.support import FakePlanner, make_plan, make_request  # noqa: E402
@@ -25,6 +26,8 @@ def make_service(rate_limit: int = 100) -> tuple[TripService, FakePlanner]:
     service = TripService(
         planner=planner,
         cache=MemoryCache(),
+        # 显式注入内存 store：否则本地跑测试会连上真 MySQL 并写行
+        store=MemoryTripStore(),
         rate_limit_per_minute=rate_limit,
     )
     return service, planner

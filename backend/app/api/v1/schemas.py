@@ -19,3 +19,31 @@ class TripPlanResponse(BaseModel):
 
 class RecalculateRequest(BaseModel):
     plan: PlanDraft | None = None
+
+
+# 保存结果：只回必要字段，不回整份行程
+class SaveTripResponse(BaseModel):
+    success: bool = True
+    trip_id: str
+    saved: bool = True
+    data_version: str = ""
+
+
+# 「我的行程」列表项：够前端画一行即可，不带整份行程
+class TripSummary(BaseModel):
+    trip_id: str
+    city: str = ""
+    start_date: str = ""
+    end_date: str = ""
+    travel_days: int = 0
+    budget_limit: int | None = None
+    total: int = 0
+    over_budget: int = 0
+    created_at: str = ""
+    data_version: str = ""
+
+
+class TripListResponse(BaseModel):
+    success: bool = True
+    trips: list[TripSummary] = Field(default_factory=list)
+    count: int = 0

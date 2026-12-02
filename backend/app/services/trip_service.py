@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import threading
 import time
@@ -24,6 +25,7 @@ from ..dag.llm_pipeline import (
     run_llm_pipeline_context_async,
 )
 from ..dag.walking_skeleton import budget_plan, render_trip, validate_plan
+from ..db.trip_store import TripRecord, TripStore, create_trip_store
 from ..domain.models import Facts, PlanDraft, TripRequest, ValidationIssue
 from ..infra.cache import Cache, create_cache, hash_payload
 from ..infra.logging import get_logger
@@ -51,13 +53,16 @@ class PlanValidationError(RuntimeError):
         self.issues = issues
 
 
-# 快照：把 request + facts + plan 三样冻在一起
+# 快照：把 request + facts + plan + result 冻在一起
 # 必须存 facts —— 重算要的是"原计划那版数据"，现读 CSV 会和原结果对不上
+# 必须存 result —— 「保存」要把生成那一刻的结果原样落库，而不是重新渲染
 class TripSnapshot(BaseModel):
     trip_id: str
     request: TripRequest
     facts: Facts
     plan: PlanDraft
+    # 旧快照（D4 之前写入的）没有这个字段，默认为空，读到就当"不可保存"
+    result: TripResult | None = None
     created_at: float = Field(default_factory=time.time)
 
 
@@ -77,6 +82,7 @@ class TripService:
         *,
         planner: PlannerAgent | None = None,
         cache: Cache | None = None,
+        store: TripStore | None = None,
         rate_limit_per_minute: int | None = None,
         plan_ttl_s: int = 3600,
         idem_ttl_s: int = 600,
@@ -86,6 +92,8 @@ class TripService:
         self._planner_lock = threading.Lock()
         # 没配 REDIS_URL 就退化成进程内字典；多副本部署时限流会按进程各算一份
         self.cache = cache or create_cache()
+        # 行程持久化：能连 MySQL 就用 MySQL，否则退内存（重启即丢）
+        self.store = store or create_trip_store()
         self.rate_limit_per_minute = (
             rate_limit_per_minute
             if rate_limit_per_minute is not None
@@ -159,6 +167,7 @@ class TripService:
             request=request,
             facts=context.facts,
             plan=context.plan,
+            result=result,
         )
         self._save_snapshot(snapshot)
 
@@ -235,6 +244,7 @@ class TripService:
         result.degraded = context.degraded
 
         snapshot.plan = plan
+        snapshot.result = result
         self._save_snapshot(snapshot)
         self._cache_set(
             f"plan:{hash_payload(snapshot.request.model_dump(mode='json'))}",
@@ -245,6 +255,10 @@ class TripService:
             self.plan_ttl_s,
         )
 
+        # 已经「保存」过的行程，编辑后要把库里那份一起更新，
+        # 否则用户从「我的行程」打开看到的是编辑前的旧版本
+        self._sync_stored_result(trip_id, plan, result)
+
         logger.info(
             "plan recalculated: trip_id=%s budget=%s over=%s",
             trip_id,
@@ -253,12 +267,86 @@ class TripService:
         )
         return PlanOutcome(result=result, trip_id=trip_id, cached=False)
 
+    # ------------------------------------------------------------------
+    # 「我的行程」：保存 / 列表 / 读取 / 删除
+    # ------------------------------------------------------------------
+    # 保存：把缓存里的快照落库。快照过期（默认 1h）就保存不了，这是刻意的——
+    # 我们不替用户长期保留「还没说要」的东西。
+    def save_trip(self, trip_id: str, owner_uid: str) -> dict[str, Any]:
+        snapshot = self._load_snapshot(trip_id)
+        # result 为空说明是 D4 之前的旧快照，不可保存
+        if snapshot is None or snapshot.result is None:
+            raise TripNotFound(f"行程不存在或已过期: {trip_id}")
+
+        existing = self.store.get(trip_id)
+        if existing is not None and existing.owner_uid != owner_uid:
+            # 别人的行程：报「不存在」而不是「没权限」，不泄露它存在
+            raise TripNotFound(f"行程不存在或已过期: {trip_id}")
+
+        record = TripRecord(
+            trip_id=trip_id,
+            owner_uid=owner_uid,
+            request_json=snapshot.request.model_dump_json(),
+            facts_json=snapshot.facts.model_dump_json(),
+            plan_json=snapshot.plan.model_dump_json(),
+            result_json=snapshot.result.model_dump_json(),
+            data_version=snapshot.facts.data_version,
+            # 重复保存不能把已有的分享令牌冲掉
+            share_token=existing.share_token if existing else None,
+        )
+        self.store.save(record)
+        logger.info("trip saved: %s owner=%s...", trip_id, owner_uid[:6])
+        return {
+            "trip_id": trip_id,
+            "saved": True,
+            "data_version": record.data_version,
+        }
+
+    # 列表：只回摘要，不把整份行程拉出来（一页 50 条时体积差别很大）
+    def list_trips(self, owner_uid: str, limit: int = 50) -> list[dict[str, Any]]:
+        summaries: list[dict[str, Any]] = []
+        for record in self.store.list_by_owner(owner_uid, limit):
+            request = json.loads(record.request_json)
+            budget = json.loads(record.result_json).get("budget", {})
+            summaries.append(
+                {
+                    "trip_id": record.trip_id,
+                    "city": request.get("city", ""),
+                    "start_date": request.get("start_date", ""),
+                    "end_date": request.get("end_date", ""),
+                    "travel_days": request.get("travel_days", 0),
+                    "budget_limit": request.get("budget_limit"),
+                    "total": budget.get("total", 0),
+                    "over_budget": budget.get("over_budget", 0),
+                    "created_at": record.created_at.isoformat() if record.created_at else "",
+                    "data_version": record.data_version,
+                }
+            )
+        return summaries
+
+    # 读取单条：owner 不匹配一律当「不存在」
+    def get_trip(self, trip_id: str, owner_uid: str) -> TripResult:
+        record = self.store.get(trip_id)
+        if record is None or record.owner_uid != owner_uid:
+            raise TripNotFound(f"行程不存在: {trip_id}")
+        return TripResult.model_validate_json(record.result_json)
+
+    # 删除：软删，返回是否真的删掉了（重复删返回 False，接口仍当成功处理）
+    def delete_trip(self, trip_id: str, owner_uid: str) -> bool:
+        record = self.store.get(trip_id)
+        if record is None or record.owner_uid != owner_uid:
+            raise TripNotFound(f"行程不存在: {trip_id}")
+        deleted = self.store.soft_delete(trip_id)
+        logger.info("trip deleted: %s owner=%s...", trip_id, owner_uid[:6])
+        return deleted
+
     # 给运维看的：用哪个缓存后端、模型配没配、图里几个节点
     # 注意 graph_nodes 是每次调用都重建一遍图数出来的，健康检查频繁调有点浪费
     def health(self) -> dict[str, Any]:
         return {
             "status": "ok",
             "cache": self.cache.backend,
+            "store": self.store.backend,
             "llm_configured": bool(
                 os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY")
             ),
@@ -322,6 +410,22 @@ class TripService:
             snapshot.model_dump(mode="json"),
             self.plan_ttl_s,
         )
+
+    # 编辑后同步库里那份；没保存过的行程直接跳过（store 里没有它）
+    # 失败只记日志：编辑本身已经成功了，不能因为同步失败把这次请求打回去
+    def _sync_stored_result(
+        self, trip_id: str, plan: PlanDraft, result: TripResult
+    ) -> None:
+        try:
+            if self.store.get(trip_id) is None:
+                return
+            self.store.update_result(
+                trip_id,
+                plan.model_dump_json(),
+                result.model_dump_json(),
+            )
+        except Exception as exc:  # noqa: BLE001 - 同步失败不影响本次响应
+            logger.warning("同步已保存行程失败 %s: %s", trip_id, exc)
 
     # 写幂等键，同时把请求体哈希记下来，下次来要比对
     def _remember_idempotency(

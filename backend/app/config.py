@@ -47,6 +47,12 @@ class Settings(BaseSettings):
     db_password: str = ""
     db_name: str = "trip_agent"
 
+    # 匿名身份：cookie 里存 uid 的签名密钥。
+    # 不配置时会用进程内随机密钥（重启后旧 cookie 失效），生产必须显式配置。
+    trip_uid_secret: str = ""
+    # 生产在 HTTPS 后面，应设 COOKIE_SECURE=true，让 cookie 只走加密连接
+    cookie_secure: bool = False
+
     # Unsplash API配置
     unsplash_access_key: str = ""
     unsplash_secret_key: str = ""

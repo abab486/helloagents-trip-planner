@@ -9,11 +9,13 @@ from __future__ import annotations
 import csv
 from functools import lru_cache
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Request
+from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 
 from ...agents.planner import PlannerError
+from ...config import get_settings
 from ...data.zhenjiang import DATA_DIR
 from ...domain.models import TripRequest
+from ...infra.identity import COOKIE_MAX_AGE_S, COOKIE_NAME, new_uid, sign, verify
 from ...infra.logging import get_logger, get_request_id
 from ...llm.client import LLMConfigError
 from ...services.trip_service import (
@@ -25,7 +27,13 @@ from ...services.trip_service import (
     get_trip_service,
 )
 from ...services.unsplash_service import get_unsplash_service
-from .schemas import RecalculateRequest, TripPlanResponse
+from .schemas import (
+    RecalculateRequest,
+    SaveTripResponse,
+    TripListResponse,
+    TripPlanResponse,
+    TripSummary,
+)
 
 logger = get_logger(__name__)
 router = APIRouter(prefix="/v1", tags=["v1"])
@@ -150,6 +158,108 @@ async def recalculate_trip(
         ) from exc
 
     return _response(outcome, get_request_id())
+
+
+# ---------------------------------------------------------------------------
+# 匿名身份
+# ---------------------------------------------------------------------------
+# 每个请求保证拿到一个 uid：cookie 验签通过就复用，否则发一个新的。
+# 不发 cookie 也能用（只是每次都是新身份），这样「生成」永远不因为身份失败。
+def current_uid(request: Request, response: Response) -> str:
+    uid = verify(request.cookies.get(COOKIE_NAME, ""))
+    if uid:
+        return uid
+    uid = new_uid()
+    response.set_cookie(
+        COOKIE_NAME,
+        sign(uid),
+        max_age=COOKIE_MAX_AGE_S,
+        httponly=True,
+        samesite="lax",
+        secure=get_settings().cookie_secure,
+        path="/",
+    )
+    return uid
+
+
+# 保存到「我的行程」：把缓存里的快照落库。
+# 快照过期（1h）后保存会 404，这是刻意的：不替用户长期保留「还没说要」的东西
+@router.post(
+    "/trips/{trip_id}/save",
+    response_model=SaveTripResponse,
+    summary="保存到我的行程",
+)
+async def save_trip(
+    trip_id: str,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> SaveTripResponse:
+    try:
+        payload = service.save_trip(trip_id, owner_uid)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    return SaveTripResponse(**payload)
+
+
+# 读取一条已保存的行程（只有 owner 能读；share_token 的公开读取在 D5 加）
+@router.get(
+    "/trips/{trip_id}",
+    response_model=TripPlanResponse,
+    summary="读取已保存的行程",
+)
+async def get_trip(
+    trip_id: str,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> TripPlanResponse:
+    try:
+        result = service.get_trip(trip_id, owner_uid)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    return TripPlanResponse(
+        success=True,
+        message="已保存的行程",
+        data=result,
+        trip_id=trip_id,
+        request_id=get_request_id(),
+        cached=False,
+    )
+
+
+# 「我的行程」列表：只回摘要，一页 50 条时体积差很多
+@router.get("/me/trips", response_model=TripListResponse, summary="我的行程列表")
+async def list_my_trips(
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> TripListResponse:
+    trips = service.list_trips(owner_uid)
+    return TripListResponse(
+        trips=[TripSummary(**item) for item in trips],
+        count=len(trips),
+    )
+
+
+# 删除：软删。重复删返回 404（已经不在列表里了）
+@router.delete("/trips/{trip_id}", summary="删除我的行程")
+async def delete_trip(
+    trip_id: str,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> dict[str, str | bool]:
+    try:
+        service.delete_trip(trip_id, owner_uid)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    return {"success": True, "trip_id": trip_id, "deleted": True}
 
 
 # 把 DAG 导成 Mermaid 文本，前端拿去画流程图

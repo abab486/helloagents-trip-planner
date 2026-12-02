@@ -281,6 +281,10 @@ VITE_AMAP_SECURITY_JS_CODE=你的高德安全密钥
 |---|---|---|
 | `POST` | `/api/v1/trips` | 生成行程，支持 `Idempotency-Key` |
 | `POST` | `/api/v1/trips/{trip_id}/recalculate` | 编辑后重算预算 |
+| `POST` | `/api/v1/trips/{trip_id}/save` | 保存到「我的行程」（快照落库，1h 内有效） |
+| `GET` | `/api/v1/trips/{trip_id}` | 读取已保存的行程（仅创建者） |
+| `GET` | `/api/v1/me/trips` | 我的行程列表（摘要，最多 50 条） |
+| `DELETE` | `/api/v1/trips/{trip_id}` | 删除（软删） |
 | `GET` | `/api/v1/pois/{poi_id}/photo` | 景点配图（Unsplash，失败降级为 null） |
 | `GET` | `/api/v1/graph` | 返回 DAG Mermaid |
 | `GET` | `/api/v1/health` | 健康检查 |

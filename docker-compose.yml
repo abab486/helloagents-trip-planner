@@ -6,7 +6,9 @@ services:
       MYSQL_DATABASE: trip_agent
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./backend/app/db/schema_zhenjiang.sql:/docker-entrypoint-initdb.d/01-zhenjiang.sql:ro
+      # 行程表结构（D4）。应用启动时也会自己建（IF NOT EXISTS），这里挂上是为了
+      # 空数据卷初始化时表就位，排错时不用等应用第一次请求
+      - ./backend/app/db/schema_app.sql:/docker-entrypoint-initdb.d/01-app.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
       interval: 5s
