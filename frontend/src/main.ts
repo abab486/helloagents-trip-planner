@@ -18,6 +18,13 @@ const router = createRouter({
       path: '/result',
       name: 'Result',
       component: Result
+    },
+    {
+      // 只读分享页：/t/{trip_id}?token=...
+      // 复用结果页，靠 readonly 计算属性隐藏编辑/保存/追踪
+      path: '/t/:id',
+      name: 'SharedTrip',
+      component: Result
     }
   ]
 })

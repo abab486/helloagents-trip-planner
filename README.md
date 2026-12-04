@@ -285,6 +285,9 @@ VITE_AMAP_SECURITY_JS_CODE=你的高德安全密钥
 | `GET` | `/api/v1/trips/{trip_id}` | 读取已保存的行程（仅创建者） |
 | `GET` | `/api/v1/me/trips` | 我的行程列表（摘要，最多 50 条） |
 | `DELETE` | `/api/v1/trips/{trip_id}` | 删除（软删） |
+| `POST` | `/api/v1/trips/{trip_id}/share` | 生成只读分享链接（重复调用返回同一令牌） |
+| `DELETE` | `/api/v1/trips/{trip_id}/share` | 撤销分享（旧链接立刻失效） |
+| `GET` | `/api/v1/shared/trips/{trip_id}?token=` | 凭令牌公开读取（无 trace、无自由文本） |
 | `GET` | `/api/v1/pois/{poi_id}/photo` | 景点配图（Unsplash，失败降级为 null） |
 | `GET` | `/api/v1/graph` | 返回 DAG Mermaid |
 | `GET` | `/api/v1/health` | 健康检查 |

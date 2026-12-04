@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 
 from ...agents.planner import PlannerError
 from ...config import get_settings
+from ...dag.context import TripResult
 from ...data.zhenjiang import DATA_DIR
 from ...domain.models import TripRequest
 from ...infra.identity import COOKIE_MAX_AGE_S, COOKIE_NAME, new_uid, sign, verify
@@ -30,6 +31,8 @@ from ...services.unsplash_service import get_unsplash_service
 from .schemas import (
     RecalculateRequest,
     SaveTripResponse,
+    ShareLinkResponse,
+    SharedTripResponse,
     TripListResponse,
     TripPlanResponse,
     TripSummary,
@@ -260,6 +263,82 @@ async def delete_trip(
             detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
         ) from exc
     return {"success": True, "trip_id": trip_id, "deleted": True}
+
+
+# ---------------------------------------------------------------------------
+# 只读分享
+# ---------------------------------------------------------------------------
+# 分享视图要裁掉两类东西：
+#   1. trace —— 内部节点、token 数、成本，不该给外人看；
+#   2. free_text_input —— 用户可能在里面写了「带爸妈」这类个人信息。
+def _trim_for_share(result: TripResult) -> TripResult:
+    trimmed = result.model_copy(deep=True)
+    trimmed.trace = []
+    trimmed.request = trimmed.request.model_copy(update={"free_text_input": ""})
+    return trimmed
+
+
+# 生成分享链接：重复调用返回同一个令牌（不会让已经发出去的链接失效）
+@router.post(
+    "/trips/{trip_id}/share",
+    response_model=ShareLinkResponse,
+    summary="生成只读分享链接",
+)
+async def create_share_link(
+    trip_id: str,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> ShareLinkResponse:
+    try:
+        token = service.ensure_share_token(trip_id, owner_uid)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    return ShareLinkResponse(
+        trip_id=trip_id,
+        share_token=token,
+        share_path=f"/t/{trip_id}?token={token}",
+    )
+
+
+# 撤销分享：把令牌置空，旧链接立刻失效
+@router.delete("/trips/{trip_id}/share", summary="撤销只读分享链接")
+async def revoke_share_link(
+    trip_id: str,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> dict[str, str | bool]:
+    try:
+        service.revoke_share_token(trip_id, owner_uid)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    return {"success": True, "trip_id": trip_id, "shared": False}
+
+
+# 公开读取：凭令牌，不需要 cookie。token 必填，缺了就 422
+@router.get(
+    "/shared/trips/{trip_id}",
+    response_model=SharedTripResponse,
+    summary="凭分享令牌读取行程（公开）",
+)
+async def get_shared_trip(
+    trip_id: str,
+    token: str,
+    service: TripService = Depends(get_trip_service),
+) -> SharedTripResponse:
+    try:
+        result = service.get_shared_trip(trip_id, token)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "SHARE_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    return SharedTripResponse(trip_id=trip_id, data=_trim_for_share(result))
 
 
 # 把 DAG 导成 Mermaid 文本，前端拿去画流程图

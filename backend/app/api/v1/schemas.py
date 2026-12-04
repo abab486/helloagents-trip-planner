@@ -47,3 +47,18 @@ class TripListResponse(BaseModel):
     success: bool = True
     trips: list[TripSummary] = Field(default_factory=list)
     count: int = 0
+
+
+# 分享链接：只回路径，绝对地址由前端用 location.origin 拼（后端不知道对外域名）
+class ShareLinkResponse(BaseModel):
+    success: bool = True
+    trip_id: str
+    share_token: str
+    share_path: str
+
+
+# 公开只读：data 是裁过的 TripResult（无 trace、无 free_text_input）
+class SharedTripResponse(BaseModel):
+    success: bool = True
+    trip_id: str
+    data: TripResult

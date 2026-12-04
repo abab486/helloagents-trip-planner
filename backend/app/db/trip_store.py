@@ -98,7 +98,7 @@ class TripStore(Protocol):
 
     def soft_delete(self, trip_id: str) -> bool: ...
 
-    def set_share_token(self, trip_id: str, token: str) -> None: ...
+    def set_share_token(self, trip_id: str, token: str | None) -> None: ...
 
     def get_by_share_token(self, token: str) -> TripRecord | None: ...
 
@@ -154,7 +154,7 @@ class MemoryTripStore:
             record.deleted_at = datetime.now()
             return True
 
-    def set_share_token(self, trip_id: str, token: str) -> None:
+    def set_share_token(self, trip_id: str, token: str | None) -> None:
         with self._lock:
             record = self._rows.get(trip_id)
             if record is not None:
@@ -272,7 +272,8 @@ class MySQLTripStore:
             (trip_id,),
         )
 
-    def set_share_token(self, trip_id: str, token: str) -> None:
+    def set_share_token(self, trip_id: str, token: str | None) -> None:
+        # token=None 表示「撤销分享」：把列置空，旧链接立刻失效
         self._execute(
             "UPDATE trip SET share_token = %s WHERE trip_id = %s AND deleted_at IS NULL",
             (token, trip_id),

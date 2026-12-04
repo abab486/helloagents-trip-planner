@@ -5,9 +5,21 @@
       <a-space size="middle" wrap>
         <a-tag v-if="meta?.cached" color="blue">缓存命中</a-tag>
         <a-tag v-if="isDemo" color="purple">示例行程</a-tag>
+        <a-tag v-if="readonly" color="green">只读分享</a-tag>
         <a-tag v-if="tripData?.degraded" color="orange">降级结果</a-tag>
 
-        <template v-if="!editMode">
+        <template v-if="readonly">
+          <a-dropdown>
+            <template #overlay>
+              <a-menu>
+                <a-menu-item key="image" @click="exportAsImage">导出图片</a-menu-item>
+                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF</a-menu-item>
+              </a-menu>
+            </template>
+            <a-button>导出图片/PDF <DownOutlined /></a-button>
+          </a-dropdown>
+        </template>
+        <template v-else-if="!editMode">
           <a-button @click="toggleEdit">编辑行程</a-button>
           <a-dropdown>
             <template #overlay>
@@ -18,6 +30,7 @@
             </template>
             <a-button>导出行程 <DownOutlined /></a-button>
           </a-dropdown>
+          <a-button @click="shareTrip">分享</a-button>
         </template>
         <template v-else>
           <a-button type="primary" :loading="recalculating" @click="saveAndRecalculate">
@@ -40,7 +53,7 @@
                 第{{ day.day_index + 1 }}天
               </a-menu-item>
             </a-sub-menu>
-            <a-menu-item v-if="tripData.trace.length" key="trace">执行轨迹</a-menu-item>
+            <a-menu-item v-if="tripData.trace.length && !readonly" key="trace">执行轨迹</a-menu-item>
             <a-menu-item v-if="tripData.weather.length" key="weather">天气参考</a-menu-item>
           </a-menu>
         </a-affix>
@@ -114,7 +127,7 @@
           </div>
         </div>
 
-        <TraceTimeline :trace="tripData.trace" />
+        <TraceTimeline v-if="!readonly" :trace="tripData.trace" />
 
         <a-card v-if="tripData.weather.length" id="weather" title="天气参考" :bordered="false" class="weather-section">
           <a-row :gutter="[12, 12]">
@@ -250,9 +263,10 @@ import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import BudgetPanel from '@/components/BudgetPanel.vue'
 import TraceTimeline from '@/components/TraceTimeline.vue'
-import { API_BASE_URL, recalculateTrip } from '@/services/api'
+import { API_BASE_URL, createShareLink, fetchSharedTrip, recalculateTrip, saveTrip } from '@/services/api'
 import type {
   RecalculatePlan,
+  SharedTripResponse,
   TripPlanResponse,
   TripResult,
   ValidationIssue
@@ -278,6 +292,22 @@ const activeDays = ref<(string | number)[]>([0])
 const photos = ref<Record<string, string>>({})
 let map: any = null
 
+// 只读分享：路由是 /t/:id 时，隐藏编辑/保存/追踪，只保留看和导出
+const readonly = computed(() => route.path.startsWith('/t/'))
+const savedTripId = ref('')
+
+// 分享页不允许被搜索引擎收录：链接是私发给朋友的，不该进索引
+function applyNoindex() {
+  if (!readonly.value) return
+  let tag = document.querySelector('meta[name="robots"]')
+  if (!tag) {
+    tag = document.createElement('meta')
+    tag.setAttribute('name', 'robots')
+    document.head.appendChild(tag)
+  }
+  tag.setAttribute('content', 'noindex,nofollow')
+}
+
 const preferenceText = computed(() => {
   const preferences = tripData.value?.request.preferences ?? []
   return preferences.length ? preferences.join(' / ') : '综合'
@@ -295,34 +325,92 @@ function issueText(issues: ValidationIssue[]): string {
   return issues.slice(0, 3).map((issue) => issue.message).join('；')
 }
 
-onMounted(async () => {
-  let response: TripPlanResponse | null = null
-  const raw = sessionStorage.getItem('tripResponse')
-
+// 分享页：凭 URL 里的令牌拉公开数据；失败就提示链接失效，不自动跳首页
+async function loadSharedTrip(): Promise<boolean> {
+  const tripId = String(route.params.id || '')
+  const token = String(route.query.token || '')
+  if (!tripId || !token) {
+    message.error('分享链接不完整，缺少令牌')
+    return false
+  }
   try {
-    if (raw) {
-      response = JSON.parse(raw) as TripPlanResponse
-    } else if (route.query.demo === '1') {
-      const demoResponse = await fetch(`${import.meta.env.BASE_URL}demo-trip.json`)
-      if (demoResponse.ok) {
-        response = (await demoResponse.json()) as TripPlanResponse
-        isDemo.value = true
-      }
-    }
-  } catch (error) {
-    console.error('读取行程缓存失败', error)
-    message.error('读取行程缓存失败，请回首页重新生成')
+    const payload: SharedTripResponse = await fetchSharedTrip(tripId, token)
+    tripData.value = payload.data
+    meta.value = { trip_id: payload.trip_id, request_id: '', cached: false, message: '只读分享' }
+    savedTripId.value = payload.trip_id
+    return true
+  } catch (error: any) {
+    message.error(error?.message || '分享链接无效或已被撤销')
+    return false
+  }
+}
+
+// 生成（或复用）分享链接并复制到剪贴板。
+// 快照过期后保存过的行程才有分享入口，所以这里也提示「先保存」
+async function shareTrip() {
+  const tripId = meta.value?.trip_id || savedTripId.value
+  if (!tripId) {
+    message.warning('请先生成行程')
     return
   }
-
-  if (!response?.data) return
-  tripData.value = response.data
-  meta.value = {
-    trip_id: response.trip_id,
-    request_id: response.request_id,
-    cached: response.cached,
-    message: response.message
+  try {
+    // 分享的前提是「已经在我的行程里」：先静默保存一次，
+    // 已经保存过时后端是幂等的（upsert）；快照过期才会失败，那时 createShareLink 会给准确报错
+    try {
+      await saveTrip(tripId)
+    } catch {
+      /* 交给下一步报错 */
+    }
+    const payload = await createShareLink(tripId)
+    const url = `${window.location.origin}${payload.share_path}`
+    try {
+      await navigator.clipboard.writeText(url)
+      message.success('分享链接已复制（只读，任何人可看）')
+    } catch {
+      // 剪贴板不可用（非 HTTPS / 权限被拒）时至少把链接显示出来
+      message.info(`分享链接：${url}`, 10)
+    }
+  } catch (error: any) {
+    message.error(error?.message || '生成分享链接失败，请先保存行程')
   }
+}
+
+onMounted(async () => {
+  applyNoindex()
+
+  if (readonly.value) {
+    const ok = await loadSharedTrip()
+    if (!ok) return
+  } else {
+    let response: TripPlanResponse | null = null
+    const raw = sessionStorage.getItem('tripResponse')
+
+    try {
+      if (raw) {
+        response = JSON.parse(raw) as TripPlanResponse
+      } else if (route.query.demo === '1') {
+        const demoResponse = await fetch(`${import.meta.env.BASE_URL}demo-trip.json`)
+        if (demoResponse.ok) {
+          response = (await demoResponse.json()) as TripPlanResponse
+          isDemo.value = true
+        }
+      }
+    } catch (error) {
+      console.error('读取行程缓存失败', error)
+      message.error('读取行程缓存失败，请回首页重新生成')
+      return
+    }
+
+    if (!response?.data) return
+    tripData.value = response.data
+    meta.value = {
+      trip_id: response.trip_id,
+      request_id: response.request_id,
+      cached: response.cached,
+      message: response.message
+    }
+  }
+
   await loadPhotos()
   await nextTick()
   await initMap()

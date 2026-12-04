@@ -147,3 +147,24 @@ export interface RecalculatePlan {
   }>
   notes: string[]
 }
+
+export interface SaveTripResponse {
+  success: boolean
+  trip_id: string
+  saved: boolean
+  data_version: string
+}
+
+export interface ShareLinkResponse {
+  success: boolean
+  trip_id: string
+  share_token: string
+  // 相对路径，前端用 location.origin 拼成完整链接（后端不知道对外域名）
+  share_path: string
+}
+
+export interface SharedTripResponse {
+  success: boolean
+  trip_id: string
+  data: TripResult
+}

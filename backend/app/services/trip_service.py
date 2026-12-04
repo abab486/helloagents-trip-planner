@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import os
+import secrets
 import threading
 import time
 from dataclasses import dataclass
@@ -339,6 +340,41 @@ class TripService:
         deleted = self.store.soft_delete(trip_id)
         logger.info("trip deleted: %s owner=%s...", trip_id, owner_uid[:6])
         return deleted
+
+    # ------------------------------------------------------------------
+    # 只读分享
+    # ------------------------------------------------------------------
+    # 生成分享令牌：已经有就复用，避免每次点「分享」都让旧链接失效。
+    # 令牌是 128 位随机数，不依赖 trip_id（trip_id 只有 48 位，且会出现在日志里）。
+    def ensure_share_token(self, trip_id: str, owner_uid: str) -> str:
+        record = self._owned_record(trip_id, owner_uid)
+        if record.share_token:
+            return record.share_token
+        token = secrets.token_hex(16)
+        self.store.set_share_token(trip_id, token)
+        logger.info("share token created: %s owner=%s...", trip_id, owner_uid[:6])
+        return token
+
+    # 撤销：把令牌置空，旧链接立刻 404（用户「不想再被看到」时说一不二）
+    def revoke_share_token(self, trip_id: str, owner_uid: str) -> None:
+        self._owned_record(trip_id, owner_uid)
+        self.store.set_share_token(trip_id, None)
+        logger.info("share token revoked: %s owner=%s...", trip_id, owner_uid[:6])
+
+    # 凭令牌读取：令牌必须属于这条行程，否则一律当「无效」
+    # 不区分「令牌错误」和「行程不存在」，避免被用来探测哪些 trip_id 存在
+    def get_shared_trip(self, trip_id: str, token: str) -> TripResult:
+        record = self.store.get_by_share_token(token or "")
+        if record is None or record.trip_id != trip_id:
+            raise TripNotFound("分享链接无效或已被撤销")
+        return TripResult.model_validate_json(record.result_json)
+
+    # owner 校验的统一入口：不匹配就报「不存在」
+    def _owned_record(self, trip_id: str, owner_uid: str) -> TripRecord:
+        record = self.store.get(trip_id)
+        if record is None or record.owner_uid != owner_uid:
+            raise TripNotFound(f"行程不存在: {trip_id}")
+        return record
 
     # 给运维看的：用哪个缓存后端、模型配没配、图里几个节点
     # 注意 graph_nodes 是每次调用都重建一遍图数出来的，健康检查频繁调有点浪费
