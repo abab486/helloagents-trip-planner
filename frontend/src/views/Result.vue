@@ -15,8 +15,7 @@
                 <a-menu-item key="ics" @click="downloadExport('ics')">加入日历 (.ics)</a-menu-item>
                 <a-menu-item key="csv" @click="downloadExport('csv')">预算明细 (.csv)</a-menu-item>
                 <a-menu-item key="print" @click="printTrip">打印 / 另存为 PDF</a-menu-item>
-                <a-menu-item key="image" @click="exportAsImage">导出图片</a-menu-item>
-                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF（图片版）</a-menu-item>
+                <a-menu-item key="image" @click="exportAsImage">保存为图片 (.png)</a-menu-item>
               </a-menu>
             </template>
             <a-button>导出 / 打印 <DownOutlined /></a-button>
@@ -30,8 +29,7 @@
                 <a-menu-item key="ics" @click="downloadExport('ics')">加入日历 (.ics)</a-menu-item>
                 <a-menu-item key="csv" @click="downloadExport('csv')">预算明细 (.csv)</a-menu-item>
                 <a-menu-item key="print" @click="printTrip">打印 / 另存为 PDF</a-menu-item>
-                <a-menu-item key="image" @click="exportAsImage">导出图片</a-menu-item>
-                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF（图片版）</a-menu-item>
+                <a-menu-item key="image" @click="exportAsImage">保存为图片 (.png)</a-menu-item>
               </a-menu>
             </template>
             <a-button>导出行程 <DownOutlined /></a-button>
@@ -266,7 +264,6 @@ import { message } from 'ant-design-vue'
 import { DownOutlined } from '@ant-design/icons-vue'
 import AMapLoader from '@amap/amap-jsapi-loader'
 import html2canvas from 'html2canvas'
-import jsPDF from 'jspdf'
 import BudgetPanel from '@/components/BudgetPanel.vue'
 import TraceTimeline from '@/components/TraceTimeline.vue'
 import { API_BASE_URL, createShareLink, fetchSharedTrip, recalculateTrip, saveTrip } from '@/services/api'
@@ -910,33 +907,6 @@ async function exportAsImage() {
     link.href = canvas.toDataURL('image/png')
     link.click()
     message.success({ content: '图片已导出', key: 'export' })
-  } catch (error: any) {
-    message.error({ content: `导出失败：${error?.message || error}`, key: 'export' })
-  }
-}
-
-async function exportAsPDF() {
-  try {
-    message.loading({ content: '正在生成 PDF…', key: 'export', duration: 0 })
-    const canvas = await createExportCanvas()
-    const image = canvas.toDataURL('image/png')
-    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
-    const pageWidth = 210
-    const pageHeight = 297
-    const imageHeight = (canvas.height * pageWidth) / canvas.width
-
-    let heightLeft = imageHeight
-    let position = 0
-    pdf.addImage(image, 'PNG', 0, position, pageWidth, imageHeight)
-    heightLeft -= pageHeight
-    while (heightLeft > 0) {
-      position = heightLeft - imageHeight
-      pdf.addPage()
-      pdf.addImage(image, 'PNG', 0, position, pageWidth, imageHeight)
-      heightLeft -= pageHeight
-    }
-    pdf.save(`镇江行程_${Date.now()}.pdf`)
-    message.success({ content: 'PDF 已导出', key: 'export' })
   } catch (error: any) {
     message.error({ content: `导出失败：${error?.message || error}`, key: 'export' })
   }
