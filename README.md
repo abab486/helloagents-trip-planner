@@ -288,6 +288,8 @@ VITE_AMAP_SECURITY_JS_CODE=你的高德安全密钥
 | `POST` | `/api/v1/trips/{trip_id}/share` | 生成只读分享链接（重复调用返回同一令牌） |
 | `DELETE` | `/api/v1/trips/{trip_id}/share` | 撤销分享（旧链接立刻失效） |
 | `GET` | `/api/v1/shared/trips/{trip_id}?token=` | 凭令牌公开读取（无 trace、无自由文本） |
+| `GET` | `/api/v1/trips/{trip_id}/export.ics` | 导出日历（支持 `?token=` 分享访问） |
+| `GET` | `/api/v1/trips/{trip_id}/export.csv` | 导出预算明细（utf-8-sig + CRLF，Excel 直接开） |
 | `GET` | `/api/v1/pois/{poi_id}/photo` | 景点实景图（来自高德 POI；无图返回 null） |
 | `GET` | `/api/v1/graph` | 返回 DAG Mermaid |
 | `GET` | `/api/v1/health` | 健康检查 |

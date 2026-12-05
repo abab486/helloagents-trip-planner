@@ -12,11 +12,14 @@
           <a-dropdown>
             <template #overlay>
               <a-menu>
+                <a-menu-item key="ics" @click="downloadExport('ics')">加入日历 (.ics)</a-menu-item>
+                <a-menu-item key="csv" @click="downloadExport('csv')">预算明细 (.csv)</a-menu-item>
+                <a-menu-item key="print" @click="printTrip">打印 / 另存为 PDF</a-menu-item>
                 <a-menu-item key="image" @click="exportAsImage">导出图片</a-menu-item>
-                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF</a-menu-item>
+                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF（图片版）</a-menu-item>
               </a-menu>
             </template>
-            <a-button>导出图片/PDF <DownOutlined /></a-button>
+            <a-button>导出 / 打印 <DownOutlined /></a-button>
           </a-dropdown>
         </template>
         <template v-else-if="!editMode">
@@ -24,8 +27,11 @@
           <a-dropdown>
             <template #overlay>
               <a-menu>
+                <a-menu-item key="ics" @click="downloadExport('ics')">加入日历 (.ics)</a-menu-item>
+                <a-menu-item key="csv" @click="downloadExport('csv')">预算明细 (.csv)</a-menu-item>
+                <a-menu-item key="print" @click="printTrip">打印 / 另存为 PDF</a-menu-item>
                 <a-menu-item key="image" @click="exportAsImage">导出图片</a-menu-item>
-                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF</a-menu-item>
+                <a-menu-item key="pdf" @click="exportAsPDF">导出 PDF（图片版）</a-menu-item>
               </a-menu>
             </template>
             <a-button>导出行程 <DownOutlined /></a-button>
@@ -263,7 +269,7 @@ import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import BudgetPanel from '@/components/BudgetPanel.vue'
 import TraceTimeline from '@/components/TraceTimeline.vue'
-import { createShareLink, fetchSharedTrip, recalculateTrip, saveTrip } from '@/services/api'
+import { API_BASE_URL, createShareLink, fetchSharedTrip, recalculateTrip, saveTrip } from '@/services/api'
 import type {
   RecalculatePlan,
   SharedTripResponse,
@@ -372,6 +378,34 @@ async function shareTrip() {
   } catch (error: any) {
     message.error(error?.message || '生成分享链接失败，请先保存行程')
   }
+}
+
+// 导出走「已保存的行程」：先静默保存（幂等），再让浏览器直接下载。
+// 分享页没有 cookie，所以带上 URL 里的令牌。
+async function downloadExport(kind: 'ics' | 'csv') {
+  const tripId = meta.value?.trip_id || savedTripId.value
+  if (!tripId) {
+    message.warning('请先生成行程')
+    return
+  }
+  if (!readonly.value) {
+    try {
+      await saveTrip(tripId)
+    } catch (error: any) {
+      // 快照过期（超过 1 小时）就保存不了，此时下载也一定是 404，直接提示重生成
+      message.error(error?.message || '行程已过期，请重新生成后再导出')
+      return
+    }
+  }
+  const token = String(route.query.token || '')
+  const query = readonly.value && token ? `?token=${encodeURIComponent(token)}` : ''
+  window.location.href =
+    `${API_BASE_URL}/api/v1/trips/${encodeURIComponent(tripId)}/export.${kind}${query}`
+}
+
+// 打印视图：靠 @media print 把导航/地图/执行轨迹藏掉，用户自己「另存为 PDF」
+function printTrip() {
+  window.print()
 }
 
 onMounted(async () => {
@@ -1946,5 +1980,32 @@ async function exportAsPDF() {
 
 :deep(.amap-info-day) {
   color: var(--cinnabar);
+}
+
+/* 打印视图：PDF 走系统打印，比截图清晰、文字可选中，也不用引后端 PDF 库。
+   把导航、地图、执行轨迹这些「屏幕上才有意义」的东西藏掉。 */
+@media print {
+  .page-header,
+  .side-nav,
+  .right-map,
+  .back-button,
+  #trace {
+    display: none !important;
+  }
+  .result-container {
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .content-wrapper,
+  .main-content {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  :deep(.ant-card) {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #e5e5e5 !important;
+  }
 }
 </style>

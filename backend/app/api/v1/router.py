@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import csv
 from functools import lru_cache
+from urllib.parse import quote
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 
@@ -19,6 +20,8 @@ from ...domain.models import TripRequest
 from ...infra.identity import COOKIE_MAX_AGE_S, COOKIE_NAME, new_uid, sign, verify
 from ...infra.logging import get_logger, get_request_id
 from ...llm.client import LLMConfigError
+from ...services.export_csv import build_csv
+from ...services.export_ics import build_ics
 from ...services.trip_service import (
     PlanOutcome,
     PlanValidationError,
@@ -338,6 +341,75 @@ async def get_shared_trip(
             detail={"code": "SHARE_NOT_FOUND", "message": str(exc)},
         ) from exc
     return SharedTripResponse(trip_id=trip_id, data=_trim_for_share(result))
+
+
+# ---------------------------------------------------------------------------
+# 导出（ICS / CSV）
+# ---------------------------------------------------------------------------
+# 导出做成「渲染层」：读的是同一条已保存行程的 TripResult，
+# 所以页面、分享页、导出三处的数字永远一致，不会出现「网页 902、日历 880」。
+def _load_exportable(
+    service: TripService, trip_id: str, owner_uid: str, token: str | None
+) -> TripResult:
+    """两种读法：分享令牌（公开）或 owner cookie（本人）。"""
+    if token:
+        return service.get_shared_trip(trip_id, token)
+    return service.get_trip(trip_id, owner_uid)
+
+
+# 文件名带中文：ASCII 兜底 + RFC 5987 的 filename*，避免各浏览器各显神通
+def _attachment(ascii_name: str, unicode_name: str) -> str:
+    return (
+        f'attachment; filename="{ascii_name}"; '
+        f"filename*=UTF-8''{quote(unicode_name)}"
+    )
+
+
+@router.get("/trips/{trip_id}/export.ics", summary="导出行程为 ICS 日历")
+def export_trip_ics(
+    trip_id: str,
+    token: str | None = None,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> Response:
+    try:
+        result = _load_exportable(service, trip_id, owner_uid, token)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    body = build_ics(result, trip_id=trip_id)
+    filename = f"{result.request.city}行程_{result.request.start_date}.ics"
+    return Response(
+        content=body.encode("utf-8"),
+        media_type="text/calendar; charset=utf-8",
+        headers={"Content-Disposition": _attachment("trip.ics", filename)},
+    )
+
+
+@router.get("/trips/{trip_id}/export.csv", summary="导出行程预算为 CSV")
+def export_trip_csv(
+    trip_id: str,
+    token: str | None = None,
+    owner_uid: str = Depends(current_uid),
+    service: TripService = Depends(get_trip_service),
+) -> Response:
+    try:
+        result = _load_exportable(service, trip_id, owner_uid, token)
+    except TripNotFound as exc:
+        raise HTTPException(
+            status_code=404,
+            detail={"code": "TRIP_NOT_FOUND", "message": str(exc)},
+        ) from exc
+    exported = build_csv(result, trip_id=trip_id)
+    return Response(
+        content=exported.content,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": _attachment("trip.csv", exported.filename)
+        },
+    )
 
 
 # 把 DAG 导成 Mermaid 文本，前端拿去画流程图
