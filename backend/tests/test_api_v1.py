@@ -206,47 +206,25 @@ def test_rate_limit_returns_429():
 
 
 # ---------------------------------------------------------------------------
-# 景点配图（D3 从旧 /api/poi/photo 迁到 v1）
+# 景点配图（D3 迁进 v1；D5 补记改成读数据里的高德实景图）
 # ---------------------------------------------------------------------------
-class FakeUnsplash:
-    """替身：不联网。url 为 None 模拟「搜不到图」，抛异常模拟「服务挂了」。"""
-
-    def __init__(self, url: str | None = "https://img.example/x.jpg", boom: bool = False) -> None:
-        self.url = url
-        self.boom = boom
-        self.calls: list[str] = []
-
-    def get_photo_url(self, query: str) -> str | None:
-        self.calls.append(query)
-        if self.boom:
-            raise RuntimeError("unsplash down")
-        return self.url
-
-
 def test_poi_photo_unknown_id_returns_404():
-    client = TestClient(app)
-    response = client.get("/api/v1/pois/A999/photo")
+    response = TestClient(app).get("/api/v1/pois/A999/photo")
     assert response.status_code == 404
     assert response.json()["detail"]["code"] == "POI_NOT_FOUND"
 
 
-def test_poi_photo_returns_url_for_known_id(monkeypatch):
-    fake = FakeUnsplash()
-    monkeypatch.setattr("app.api.v1.router.get_unsplash_service", lambda: fake)
+def test_poi_photo_returns_amap_image_for_known_id():
     response = TestClient(app).get("/api/v1/pois/A001/photo")
     assert response.status_code == 200
     payload = response.json()
     assert payload["name"] == "金山寺"
-    assert payload["photo_url"] == "https://img.example/x.jpg"
-    # 先按「名称 + China landmark」查，查不到才退回纯名称
-    assert fake.calls and "金山寺" in fake.calls[0]
+    # 图是高德实景图直链，必须是 https，否则 HTTPS 页面会被混合内容拦掉
+    assert payload["photo_url"].startswith("https://")
 
 
-def test_poi_photo_degrades_when_unsplash_fails(monkeypatch):
-    monkeypatch.setattr(
-        "app.api.v1.router.get_unsplash_service", lambda: FakeUnsplash(boom=True)
-    )
-    response = TestClient(app).get("/api/v1/pois/A001/photo")
-    # 配图失败不能变成 500：行程正文不依赖它
+def test_poi_photo_returns_null_when_attraction_has_no_image():
+    # 赛珍珠故居在高德没有照片：返回 null 而不是报错，前端走渐变占位
+    response = TestClient(app).get("/api/v1/pois/A012/photo")
     assert response.status_code == 200
     assert response.json()["photo_url"] is None

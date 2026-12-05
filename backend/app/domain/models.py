@@ -130,6 +130,9 @@ class AttractionCandidate(BaseModel):
     last_verified: str = ""
     # amap / manual / unknown：坐标是人工估的还是高德校准的，下游要能分辨
     coord_source: str = "manual"
+    # 高德 POI 实景图（https 直链）。空表示这个景点没有可用照片，前端走渐变占位。
+    # 故意不进 brief()：照片 URL 对「选哪个景点」没有帮助，只会白占 token
+    photo_url: str = ""
 
     # 周几闭馆必须是 0..6，顺便排序去重
     # loader 里 _to_int(day, -1) 故意塞 -1 进来，就是让脏数据在这儿当场炸掉

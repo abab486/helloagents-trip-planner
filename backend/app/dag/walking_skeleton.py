@@ -498,6 +498,7 @@ def render_trip(context: TripContext) -> TripResult:
                     walking_level=attraction.walking_level,
                     lat=attraction.lat,
                     lng=attraction.lng,
+                    photo_url=attraction.photo_url,
                 )
             )
 

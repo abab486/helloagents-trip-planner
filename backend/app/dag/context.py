@@ -153,6 +153,8 @@ class AttractionView(BaseModel):
     walking_level: int = 2
     lat: float = 0.0
     lng: float = 0.0
+    # 高德实景图直链；空表示没有照片，前端用渐变占位
+    photo_url: str = ""
 
 
 class HotelView(BaseModel):

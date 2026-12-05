@@ -101,6 +101,7 @@ def _load_attractions(data_dir: Path) -> list[AttractionCandidate]:
                 source_url=row.get("source_url", "").strip(),
                 last_verified=row.get("last_verified", "").strip(),
                 coord_source=row.get("coord_source", "manual").strip(),
+                photo_url=row.get("photo_url", "").strip(),
             )
         )
     return result

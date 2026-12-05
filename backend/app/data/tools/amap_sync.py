@@ -36,6 +36,7 @@ from ...data.zhenjiang import DATA_DIR
 
 # 高德 Web 服务（不是 JS API）：place/text 能给 POI id，geocode 不能
 PLACE_TEXT_URL = "https://restapi.amap.com/v3/place/text"
+PLACE_DETAIL_URL = "https://restapi.amap.com/v3/place/detail"
 CITY = "镇江"
 SNAPSHOT_PATH = DATA_DIR / "_amap_snapshot.json"
 REPORT_PATH = DATA_DIR / "_amap_diff.md"
@@ -392,6 +393,11 @@ def _parse_poi(raw: dict[str, Any]) -> dict[str, Any] | None:
         return None
 
     biz_ext = raw.get("biz_ext") or {}
+    photos = [
+        item.get("url", "")
+        for item in (raw.get("photos") or [])
+        if isinstance(item, dict) and item.get("url")
+    ]
     return {
         "poi_id": raw.get("id", ""),
         "name": raw.get("name", ""),
@@ -401,6 +407,8 @@ def _parse_poi(raw: dict[str, Any]) -> dict[str, Any] | None:
         "typecode": raw.get("typecode", ""),
         "location": [lng, lat],
         "tel": raw.get("tel", "") if isinstance(raw.get("tel"), str) else "",
+        # 实景图（D5 补记）：高德 POI 自带照片，比 Unsplash 关键词搜索准得多
+        "photos": photos,
         # 餐厅的人均、营业时间就在这两个字段里，D2 替换占位数据时会用到
         "cost": biz_ext.get("cost", "") if isinstance(biz_ext, dict) else "",
         "rating": biz_ext.get("rating", "") if isinstance(biz_ext, dict) else "",
@@ -457,6 +465,31 @@ class AmapClient:
             time.sleep(0.5 * (attempt + 1))
 
         raise RuntimeError(f"高德查询失败：{last_error}")
+
+    # 按 POI ID 取详情：主要是为了 photos（place/text 的列表里不一定带图）
+    def detail(self, poi_id: str) -> dict[str, Any] | None:
+        params = {"id": poi_id, "extensions": "all", "key": self._key}
+        last_error = ""
+        for attempt in range(3):
+            try:
+                response = self._session.get(
+                    PLACE_DETAIL_URL, params=params, timeout=self._timeout_s
+                )
+                payload = response.json()
+            except Exception as exc:  # noqa: BLE001 - 网络抖动不该中断整批
+                last_error = str(exc)
+                time.sleep(0.5 * (attempt + 1))
+                continue
+
+            if payload.get("status") == "1":
+                pois = [item for item in payload.get("pois", []) if item.get("id")]
+                time.sleep(self._sleep_s)
+                return _parse_poi(pois[0]) if pois else None
+
+            last_error = f"{payload.get('info', 'unknown')} (infocode={payload.get('infocode')})"
+            time.sleep(0.5 * (attempt + 1))
+
+        raise RuntimeError(f"高德详情查询失败：{last_error}")
 
 
 # 人工复核后的定点：自动匹配会偏向「短名字」的候选，但下面这两条的父级 POI

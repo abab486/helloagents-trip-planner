@@ -167,8 +167,22 @@ def test_restaurant_open_hours_cover_meal_types(restaurants):
 
 
 # ---------------------------------------------------------------------------
-# 5. D2 换掉的行必须和工具里的固定选择一致
+# 6. 景点配图：https 直链，且「没有就留空」，不许填占位图
 # ---------------------------------------------------------------------------
+def test_attraction_photos_are_https_and_real(attractions):
+    """配图来自高德 POI 实景图。
+
+    要求：有图的一律 https（否则 HTTPS 页面会被混合内容拦掉）；
+    没图的允许留空（前端走渐变占位）——但空的比例不能失控。
+    """
+    with_photo = 0
+    for row in attractions:
+        url = row.get("photo_url", "").strip()
+        if not url:
+            continue
+        assert url.startswith("https://"), f"{row['id']} 配图不是 https: {url}"
+        with_photo += 1
+    assert with_photo >= 15, f"配图覆盖太低：{with_photo}/{len(attractions)}"
 def test_replaced_rows_match_pinned_choices(hotels, restaurants):
     """数据与 `amap_fill.PINS` 必须一致。
 

@@ -27,7 +27,6 @@ from ...services.trip_service import (
     TripService,
     get_trip_service,
 )
-from ...services.unsplash_service import get_unsplash_service
 from .schemas import (
     RecalculateRequest,
     SaveTripResponse,
@@ -357,28 +356,28 @@ async def health(
     return service.health()
 
 
-# 景点 ID -> 名称。直接读 CSV，不经过 load_facts：
+# 景点 ID -> (名称, 实景图)。直接读 CSV，不经过 load_facts：
 # 配图接口不该为了一个名字去跑整套数据集校验（那是有 365 条规则的重活）
 @lru_cache(maxsize=1)
-def _attraction_names() -> dict[str, str]:
+def _attraction_index() -> dict[str, tuple[str, str]]:
     with (DATA_DIR / "attractions.csv").open(encoding="utf-8", newline="") as handle:
-        return {row["id"]: row["name"] for row in csv.DictReader(handle)}
+        return {
+            row["id"]: (row["name"], (row.get("photo_url") or "").strip())
+            for row in csv.DictReader(handle)
+        }
 
 
-# 景点配图：承接原 /api/poi/photo（D3 把旧链路删了，这个能力搬进 v1）
-# Unsplash 挂了只降级成 null，不影响行程正文
+# 景点配图：图片直链来自高德 POI（D5 补记）。
+# 之前是运行时调 Unsplash 关键词搜索，问题有两个：要额外 key、搜出来的常常不是该景点。
+# 现在零外部依赖、零 key，且图确实是「这个景点」。
 @router.get("/pois/{poi_id}/photo", summary="获取景点配图")
 async def get_poi_photo(poi_id: str) -> dict[str, str | None]:
-    name = _attraction_names().get(poi_id)
-    if not name:
+    entry = _attraction_index().get(poi_id)
+    if entry is None:
         raise HTTPException(
             status_code=404,
             detail={"code": "POI_NOT_FOUND", "message": f"景点不存在: {poi_id}"},
         )
-    photo_url: str | None = None
-    try:
-        service = get_unsplash_service()
-        photo_url = service.get_photo_url(f"{name} China landmark") or service.get_photo_url(name)
-    except Exception as exc:  # noqa: BLE001 - 配图失败不影响主流程
-        logger.warning("配图查询失败 %s: %s", poi_id, exc)
+    name, photo_url = entry
+    return {"poi_id": poi_id, "name": name, "photo_url": photo_url or None}
     return {"poi_id": poi_id, "name": name, "photo_url": photo_url}

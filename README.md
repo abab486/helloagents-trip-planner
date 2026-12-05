@@ -288,7 +288,7 @@ VITE_AMAP_SECURITY_JS_CODE=你的高德安全密钥
 | `POST` | `/api/v1/trips/{trip_id}/share` | 生成只读分享链接（重复调用返回同一令牌） |
 | `DELETE` | `/api/v1/trips/{trip_id}/share` | 撤销分享（旧链接立刻失效） |
 | `GET` | `/api/v1/shared/trips/{trip_id}?token=` | 凭令牌公开读取（无 trace、无自由文本） |
-| `GET` | `/api/v1/pois/{poi_id}/photo` | 景点配图（Unsplash，失败降级为 null） |
+| `GET` | `/api/v1/pois/{poi_id}/photo` | 景点实景图（来自高德 POI；无图返回 null） |
 | `GET` | `/api/v1/graph` | 返回 DAG Mermaid |
 | `GET` | `/api/v1/health` | 健康检查 |
 | `GET` | `/health` | 根健康检查 |
@@ -510,6 +510,7 @@ LangGraph 的 checkpoint/streaming 对这个项目不是刚需。
 
 - 代码：[MIT](LICENSE)
 - 数据：公开旅游资料/百科/地图信息人工整理，价格为参考值；见 [backend/app/data/zhenjiang/README.md](backend/app/data/zhenjiang/README.md)。
+- 景点实景图：来自高德 POI 自带照片（`photo_url` 列），版权归原作者；无图的景点显示渐变占位。
 - 地图：高德地图开放平台。
 - Agent 学习背景：[HelloAgents](https://github.com/datawhalechina/Hello-Agents)。
 
