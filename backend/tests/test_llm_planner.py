@@ -208,6 +208,7 @@ def test_llm_pipeline_uses_planner_and_dag():
         "plan",
         "validate",
         "budget",
+        "budget_repair",
         "render",
     ]
     plan_event = next(event for event in result.trace if event.node_id == "plan")

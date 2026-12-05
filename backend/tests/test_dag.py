@@ -247,12 +247,14 @@ def test_trace_records_each_node():
 
 # 骨架图是纯链：五层各一个节点。
 # 这条同时是"并行能力存在、但当前图没有可并行分支"的证据
-def test_skeleton_graph_has_five_layers():
+def test_skeleton_graph_has_six_layers():
+    # D7 起多了一层 budget_repair：超预算时在这一层降档，仍是静态图
     graph = build_skeleton_graph()
     assert graph.layers() == [
         ["load_dataset"],
         ["fake_plan"],
         ["validate"],
         ["budget"],
+        ["budget_repair"],
         ["render"],
     ]

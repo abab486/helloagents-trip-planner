@@ -117,11 +117,30 @@ export interface ValidationResult {
   passed: boolean
 }
 
+// 预算修复的一步：换了什么、省了多少
+export interface RepairStep {
+  lever: 'hotel' | 'restaurant' | 'attraction'
+  detail: string
+  saved: number
+}
+
+// 修复报告：applied=false 表示本来就没超预算（或用户关掉了修复）
+export interface RepairReport {
+  applied: boolean
+  before: number
+  after: number
+  // >0 表示已经压到最低仍超出的金额
+  gap: number
+  steps: RepairStep[]
+}
+
 export interface TripResult {
   request: TripFormData & { budget_limit?: number | null }
   days: DayView[]
   budget: BudgetReport
   validation: ValidationResult
+  // 编辑后重算不会自动降档，所以这里可能是 null
+  repair?: RepairReport | null
   weather: WeatherView[]
   trace: TraceEvent[]
   degraded: boolean

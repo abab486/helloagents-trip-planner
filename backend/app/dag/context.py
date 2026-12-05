@@ -18,6 +18,7 @@ from ..domain.models import (
     Facts,
     Narrative,
     PlanDraft,
+    RepairReport,
     TripRequest,
     ValidationResult,
 )
@@ -93,6 +94,8 @@ class TripContext(BaseModel):
     plan: PlanDraft | None = None
     validation: ValidationResult | None = None
     budget: BudgetReport | None = None
+    # 预算修复报告：applied=False 表示本来就没超预算（或用户关掉了修复）
+    repair: RepairReport | None = None
     narrative: Narrative | None = None
     trace: list[TraceEvent] = Field(default_factory=list)
     degraded: bool = False
@@ -200,6 +203,8 @@ class TripResult(BaseModel):
     days: list[DayView]
     budget: BudgetReport
     validation: ValidationResult
+    # 超预算时自动降档的过程；本来没超预算就是 applied=False 的空报告
+    repair: RepairReport | None = None
     weather: list[WeatherView] = Field(default_factory=list)
     trace: list[TraceEvent] = Field(default_factory=list)
     degraded: bool = False

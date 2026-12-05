@@ -1,10 +1,11 @@
 """LLM 规划链路：带真实 Planner 的 DAG，没有假数据兜底。
 
 图：
-    load_dataset -> plan(LLM) -> validate -> budget -> render
+    load_dataset -> plan(LLM) -> validate -> budget -> budget_repair -> render
 
 这是 Day 3 的路径。Day 1 的走路骨架保留为确定性回归基线，但本链路在
 LLM 产不出合法 PlanDraft 时直接失败，而不是返回一份编造的行程。
+超预算不是失败：`budget_repair` 会用确定性规则降档，并把每一步省的钱写进 Trace。
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ from ..llm.client import create_llm_client
 from .context import NodeResult, TripContext, TripResult
 from .executor import DAGExecutor
 from .graph import Graph
+from .repair import budget_repair_node
 from .walking_skeleton import (
     budget_node,
     build_cli_parser,
@@ -54,8 +56,9 @@ def make_llm_plan_node(planner: PlannerAgent | None):
     return plan_node
 
 
-# graph 是静态的，DAGExecutor 只执行它，不修改它。节点之间不通过返回值传数据，而是通过修改同一个 TripContext 实例 
-# 纯链路，没有并行，本类只提供一个plan节点，load_dataset / validate / budget / render 四个全部从 walking_skeleton.py 导入  
+# graph 是静态的，DAGExecutor 只执行它，不修改它。节点之间不通过返回值传数据，而是通过修改同一个 TripContext 实例
+# 纯链路，没有并行；load_dataset / validate / budget / budget_repair / render 全部复用确定性实现，
+# 唯一调用模型的是 plan 节点——这是整个项目最重要的一条边界
 def build_llm_graph(planner: PlannerAgent | None) -> Graph:
     graph = Graph()
     graph.add("load_dataset", load_dataset_node)
@@ -66,7 +69,9 @@ def build_llm_graph(planner: PlannerAgent | None) -> Graph:
     )
     graph.add("validate", validate_node, depends_on=("plan",))
     graph.add("budget", budget_node, depends_on=("validate",))
-    graph.add("render", render_node, depends_on=("budget",))
+    # 超预算就在这儿确定性地降档；不调模型，可解释、可复现
+    graph.add("budget_repair", budget_repair_node, depends_on=("budget",))
+    graph.add("render", render_node, depends_on=("budget_repair",))
     return graph
 
 

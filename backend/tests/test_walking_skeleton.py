@@ -77,6 +77,7 @@ def test_trace_has_expected_nodes():
         "fake_plan",
         "validate",
         "budget",
+        "budget_repair",
         "render",
     ]
     assert all(event.status.value == "ok" for event in result.trace)

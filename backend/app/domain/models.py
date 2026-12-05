@@ -48,6 +48,9 @@ class TripRequest(BaseModel):
     pace: Literal["relaxed", "normal", "packed"] = "normal"
     # 这里不查 ID 是否存在，传 A999 也能进，要等 validate_plan 才报
     must_see_ids: list[str] = Field(default_factory=list)
+    # 超预算时是否自动降档（确定性修复，不调模型）。
+    # 关掉它就能看到「原始方案超了多少」——评测对比和调试时用得上
+    budget_repair: bool = True
 
     # 只认镇江，别的城市直接拒（Day 1 只有镇江一份数据）
     @field_validator("city")
@@ -361,6 +364,27 @@ class PlanDraft(BaseModel):
         if len(set(dates)) != len(dates):
             raise ValueError("PlanDraft 的日期不能重复")
         return self
+
+
+# ---------------------------------------------------------------------------
+# 预算修复：降档过程要可解释，所以每一步都记下来
+# ---------------------------------------------------------------------------
+# 一步降档：哪个杠杆、做了什么、省了多少钱
+# lever 只有三种取值，前端可以直接映射成中文
+class RepairStep(BaseModel):
+    lever: Literal["hotel", "restaurant", "attraction"]
+    detail: str
+    saved: int = Field(default=0, ge=0)
+
+
+# 一次修复的报告：修前多少、修后多少、还差多少
+# steps 为空且 applied=False 表示「本来就没超预算」
+class RepairReport(BaseModel):
+    applied: bool = False
+    before: int = Field(default=0, ge=0)
+    after: int = Field(default=0, ge=0)
+    gap: int = Field(default=0, ge=0)
+    steps: list[RepairStep] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------

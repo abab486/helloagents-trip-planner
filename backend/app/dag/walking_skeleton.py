@@ -549,6 +549,7 @@ def render_trip(context: TripContext) -> TripResult:
         days=days,
         budget=context.budget,
         validation=context.validation,
+        repair=context.repair,
         weather=[
             WeatherView(
                 date=item.date,
@@ -624,14 +625,19 @@ def render_node(context: TripContext) -> NodeResult:
 def build_skeleton_graph() -> Graph:
     """把 Day 1 的流水线表达成一张 DAG。
 
-    五个节点全是 required；可选工具节点和条件分支是 Day 3 以后的事。
+    六个节点全是 required；条件分支（critic）是 D8 的事。
+    这里延迟导入 repair：`dag/repair.py` 依赖本模块的 budget_plan/validate_plan，
+    模块级互相导入会成环。
     """
+    from .repair import budget_repair_node  # noqa: PLC0415 - 避免循环导入
+
     graph = Graph()
     graph.add("load_dataset", load_dataset_node)
     graph.add("fake_plan", fake_plan_node, depends_on=("load_dataset",))
     graph.add("validate", validate_node, depends_on=("fake_plan",))
     graph.add("budget", budget_node, depends_on=("validate",))
-    graph.add("render", render_node, depends_on=("budget",))
+    graph.add("budget_repair", budget_repair_node, depends_on=("budget",))
+    graph.add("render", render_node, depends_on=("budget_repair",))
     return graph
 
 # 同步入口 跑图、失败时收集 event.error 抛 ValueError、把完整 trace 补回 TripResult

@@ -64,6 +64,37 @@
       </div>
 
       <div class="main-content">
+        <!-- 预算修复：超预算时这里说清楚「原来多少、现在多少、还差多少」 -->
+        <a-alert
+          v-if="tripData.repair?.applied"
+          :type="tripData.repair.gap > 0 ? 'warning' : 'success'"
+          show-icon
+          class="top-alert"
+          :message="
+            tripData.repair.gap > 0
+              ? `已自动降档到最低 ${tripData.repair.after} 元，仍超出 ${tripData.repair.gap} 元`
+              : `已按预算自动降档：${tripData.repair.before} 元 → ${tripData.repair.after} 元`
+          "
+        >
+          <template #description>
+            <div class="repair-steps">
+              <div v-for="(step, index) in tripData.repair.steps" :key="index">
+                · {{ step.detail }}（省 {{ step.saved }} 元）
+              </div>
+              <div class="repair-note">
+                降档顺序固定：换便宜酒店 → 换同区便宜餐厅 → 去非必去景点；必去景点不会被删。
+              </div>
+            </div>
+          </template>
+        </a-alert>
+        <a-alert
+          v-else-if="tripData.repair && tripData.repair.gap > 0"
+          type="warning"
+          show-icon
+          class="top-alert"
+          :message="`当前最低 ${tripData.repair.after} 元，比预算多 ${tripData.repair.gap} 元`"
+          description="已没有更省的替换项：可以考虑加预算，或减少一天行程。"
+        />
         <a-alert
           v-if="tripData.degraded"
           type="warning"
@@ -1950,6 +1981,18 @@ async function exportAsImage() {
 
 :deep(.amap-info-day) {
   color: var(--cinnabar);
+}
+
+/* 预算修复明细：每步一行，字号小一点，别抢行程本身的注意力 */
+.repair-steps {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.repair-note {
+  margin-top: 6px;
+  color: #8c8c8c;
+  font-size: 12px;
 }
 
 /* 打印视图：PDF 走系统打印，比截图清晰、文字可选中，也不用引后端 PDF 库。

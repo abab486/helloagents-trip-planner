@@ -54,11 +54,19 @@ def _client_ip(request: Request) -> str:
 
 
 # 把 PlanOutcome 包成统一响应壳：success + message + data + trip_id
-# message 会自动拼上"超预算多少"和"命中缓存"，前端直接显示
+# message 用人话说明「超没超、修没修、还差多少」，前端直接显示
 def _response(outcome: PlanOutcome, request_id: str) -> TripPlanResponse:
     result = outcome.result
     message = "旅行计划生成成功"
-    if result.budget.over_budget:
+    repair = result.repair
+    if repair is not None and repair.applied and repair.after < repair.before:
+        message = (
+            f"已按预算重排：从 {repair.before} 元压到 {repair.after} 元"
+            f"（省 {repair.before - repair.after} 元）"
+        )
+        if repair.gap > 0:
+            message += f"，仍超出 {repair.gap} 元"
+    elif result.budget.over_budget:
         message = f"旅行计划生成成功，超出预算 {result.budget.over_budget} 元"
     if outcome.cached:
         message += "（命中缓存）"
