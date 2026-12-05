@@ -272,6 +272,25 @@ def test_same_day_meals_avoid_the_same_restaurant():
     assert lunch.restaurant_id != dinner.restaurant_id, "午饭晚饭不能是同一家"
 
 
+def test_same_day_does_not_repeat_after_multiple_swaps():
+    """连续换两餐时，第二餐不能换到第一餐刚换成的店。
+
+    第一版修复器在改动前只算一次「已用过的店」，于是早饭和午饭都成了大华面馆。
+    """
+    request = one_day_request(150)
+    facts = load_facts(request.start_date, 1)
+    # 早饭、午饭都在润州区 25 元，同区最便宜的是大华面馆 20 元
+    plan = one_day_plan(
+        ["A001", "A002"],
+        meals=[("breakfast", "R004"), ("lunch", "R003"), ("dinner", "R005")],
+    )
+
+    repaired, _ = repair_plan(plan, facts, request)
+
+    used = [meal.restaurant_id for meal in repaired.days[0].meals]
+    assert len(set(used)) == len(used), f"同一天重复选了同一家店: {used}"
+
+
 # ---------------------------------------------------------------------------
 # 接口层：报告与 Trace 都要能看到修复
 # ---------------------------------------------------------------------------

@@ -87,44 +87,43 @@ def _downgrade_hotel(
 # ---------------------------------------------------------------------------
 # 杠杆 2：逐餐换便宜餐厅（每次只换一顿）
 # ---------------------------------------------------------------------------
-def _cheaper_meal_candidates(
+def _next_meal_opportunity(
     plan: PlanDraft, facts: Facts
-) -> list[tuple[int, int, int, str, int]]:
-    """列出所有「换成更便宜同餐型餐厅」的机会：金额降序。
+) -> tuple[int, int, int, str, int] | None:
+    """找当前省得最多的一餐替换机会；没有就返回 None。
 
-    只在**这家店自己所在的区**里找替补。不做「换到景点所在区」的兜底：
-    修复的职责是省钱，不是帮你搬家；顺手改地点会让用户觉得「怎么餐厅都变了」。
+    每次都基于**当前**计划重算「当天已用过的店」：
+    早期版本只算一次，结果换了早饭之后，午饭还是被换成同一家面馆。
     """
-    opportunities: list[tuple[int, int, int, str, int]] = []
+    best: tuple[int, int, int, str, int] | None = None
     for day_index, day in enumerate(plan.days):
-        # 同一天里尽量避免两餐进同一家店：省钱不应该换来「午饭晚饭都吃面」的体验
         used_ids = {meal.restaurant_id for meal in day.meals}
         for meal_index, meal in enumerate(day.meals):
             current = facts.restaurant_by_id(meal.restaurant_id)
             if current is None:
                 continue
+            # 只在「这家店所在的区」里换、且不选当天已用过的店
             pool = [
                 item
                 for item in facts.restaurants
                 if item.serves(meal.type)
                 and item.avg_price < current.avg_price
                 and item.area == current.area
+                and item.id not in used_ids
             ]
-            # 只在当天还没用过的店里找；没有就放弃这一餐的降档。
-            # 早期版本这里退回到「不重复也无所谓」，结果午饭晚饭都成了宴春酒楼。
-            fresh = [item for item in pool if item.id not in used_ids]
-            if not fresh:
+            if not pool:
                 continue
-            pool = fresh
-            best = min(pool, key=lambda item: (item.avg_price, item.id))
-            saved = current.avg_price - best.avg_price
+            candidate = min(pool, key=lambda item: (item.avg_price, item.id))
+            saved = current.avg_price - candidate.avg_price
+            if best is not None and saved <= best[0]:
+                continue
             detail = (
                 f"{day.date} {MEAL_LABEL.get(meal.type, meal.type)}："
-                f"{current.name} → {best.name}（人均 {current.avg_price} → {best.avg_price} 元）"
+                f"{current.name} → {candidate.name}"
+                f"（人均 {current.avg_price} → {candidate.avg_price} 元）"
             )
-            opportunities.append((saved, day_index, meal_index, detail, best.id))
-    opportunities.sort(key=lambda item: (-item[0], item[1], item[2]))
-    return opportunities
+            best = (saved, day_index, meal_index, detail, candidate.id)
+    return best
 
 
 # ---------------------------------------------------------------------------
@@ -180,11 +179,12 @@ def repair_plan(
     if _total(working, facts, request) <= limit:
         return _finish(plan, working, before, steps, facts, request)
 
-    # 2) 餐厅：按省钱金额从大到小，一顿一顿换，够了就停
-    opportunities = _cheaper_meal_candidates(working, facts)
-    for saved, day_index, meal_index, detail, restaurant_id in opportunities:
-        if _total(working, facts, request) <= limit:
+    # 2) 餐厅：每轮挑当前最省的一餐换掉，够了就停
+    while _total(working, facts, request) > limit:
+        opportunity = _next_meal_opportunity(working, facts)
+        if opportunity is None:
             break
+        saved, day_index, meal_index, detail, restaurant_id = opportunity
         day = working.days[day_index]
         new_meals = list(day.meals)
         new_meals[meal_index] = day.meals[meal_index].model_copy(
