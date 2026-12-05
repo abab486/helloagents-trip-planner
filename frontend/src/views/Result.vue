@@ -188,7 +188,7 @@
 
                       <div class="attraction-image-wrapper">
                         <img
-                          :src="getAttractionImage(item.name, attrIndex)"
+                          :src="item.photo_url || getAttractionImage(item.name, attrIndex)"
                           :alt="item.name"
                           class="attraction-image"
                           @error="handleImageError"
@@ -263,7 +263,7 @@ import html2canvas from 'html2canvas'
 import jsPDF from 'jspdf'
 import BudgetPanel from '@/components/BudgetPanel.vue'
 import TraceTimeline from '@/components/TraceTimeline.vue'
-import { API_BASE_URL, createShareLink, fetchSharedTrip, recalculateTrip, saveTrip } from '@/services/api'
+import { createShareLink, fetchSharedTrip, recalculateTrip, saveTrip } from '@/services/api'
 import type {
   RecalculatePlan,
   SharedTripResponse,
@@ -289,7 +289,6 @@ const recalculating = ref(false)
 const originalPlan = ref<TripResult | null>(null)
 const activeSection = ref('overview')
 const activeDays = ref<(string | number)[]>([0])
-const photos = ref<Record<string, string>>({})
 let map: any = null
 
 // 只读分享：路由是 /t/:id 时，隐藏编辑/保存/追踪，只保留看和导出
@@ -411,7 +410,6 @@ onMounted(async () => {
     }
   }
 
-  await loadPhotos()
   await nextTick()
   await initMap()
 })
@@ -520,34 +518,6 @@ function mealLabel(type: string): string {
   }[type] || type
 }
 
-async function loadPhotos() {
-  if (!tripData.value) return
-  // 配图接口按景点 ID 取（D3 起是 /api/v1/pois/{id}/photo），
-  // 这里保留「按名字缓存」，因为模板里取图用的是 name
-  const idByName = new Map<string, string>()
-  for (const day of tripData.value.days) {
-    for (const item of day.attractions) {
-      idByName.set(item.name, item.id)
-    }
-  }
-  await Promise.allSettled(
-    Array.from(idByName.entries()).map(async ([name, id]) => {
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/v1/pois/${encodeURIComponent(id)}/photo`
-        )
-        if (!response.ok) return
-        const payload = await response.json()
-        if (payload?.photo_url) {
-          photos.value[name] = payload.photo_url
-        }
-      } catch {
-        // Photo is optional; the gradient placeholder is fine.
-      }
-    })
-  )
-}
-
 function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
@@ -557,9 +527,9 @@ function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;')
 }
 
+// 配图直接用后端给的 photo_url（高德实景图直链，随行程一起返回，不再单独请求）。
+// 没有图就走渐变占位：宁可显示占位，也不挂一张别处的图。
 function getAttractionImage(name: string, index: number): string {
-  if (photos.value[name]) return photos.value[name]
-
   const colors = [
     ['#667eea', '#764ba2'],
     ['#f093fb', '#f5576c'],

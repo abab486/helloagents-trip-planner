@@ -31,6 +31,8 @@ export interface AttractionView {
   walking_level: number
   lat: number
   lng: number
+  // 高德实景图直链；空表示没有照片，用渐变占位
+  photo_url?: string
 }
 
 export interface HotelView {
