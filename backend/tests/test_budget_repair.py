@@ -239,6 +239,39 @@ def test_hotel_swap_never_crosses_area():
         assert facts.hotel_by_id(hotel_id).area == "句容市", "不许跨区换酒店"
 
 
+def test_free_attractions_are_never_dropped():
+    """删掉 0 元景点省不到钱，只会让行程变薄——不算修复。"""
+    request = one_day_request(100)  # 无论怎么修都到不了
+    facts = load_facts(request.start_date, 1)
+    plan = one_day_plan(["A001", "A007", "A011"])  # A011 梦溪园免费
+
+    repaired, report = repair_plan(plan, facts, request)
+
+    assert "A011" in repaired.days[0].attraction_ids
+    assert all(step.saved > 0 for step in report.steps)
+
+
+def test_same_day_meals_avoid_the_same_restaurant():
+    """省钱不等于让午饭晚饭都进同一家店。
+
+    构造的是京口区的一天：午餐永安鱼庄 98 元，晚餐宴春酒楼 80 元。
+    两个餐型最便宜的同区替补都是宴春酒楼——如果只按价格选，午餐会换成它，
+    结果午饭晚饭同一家店。
+    """
+    request = one_day_request(220)
+    facts = load_facts(request.start_date, 1)
+    plan = one_day_plan(
+        ["A005", "A006"],  # 京口区
+        meals=[("breakfast", "R002"), ("lunch", "R006"), ("dinner", "R001")],
+    )
+
+    repaired, _ = repair_plan(plan, facts, request)
+
+    lunch = next(meal for meal in repaired.days[0].meals if meal.type == "lunch")
+    dinner = next(meal for meal in repaired.days[0].meals if meal.type == "dinner")
+    assert lunch.restaurant_id != dinner.restaurant_id, "午饭晚饭不能是同一家"
+
+
 # ---------------------------------------------------------------------------
 # 接口层：报告与 Trace 都要能看到修复
 # ---------------------------------------------------------------------------
@@ -258,9 +291,9 @@ from app.services.trip_service import TripService, get_trip_service  # noqa: E40
 from tests.support import FakePlanner  # noqa: E402
 
 
-def _client_with_fake() -> TestClient:
+def _client_with(planner) -> TestClient:
     service = TripService(
-        planner=FakePlanner(),
+        planner=planner,
         cache=MemoryCache(),
         store=MemoryTripStore(),
         rate_limit_per_minute=100,
@@ -269,13 +302,28 @@ def _client_with_fake() -> TestClient:
     return TestClient(app)
 
 
+class _PriceyPlanner(FakePlanner):
+    """故意给一份「午晚餐都点贵菜」的方案，好让修复有降档空间。"""
+
+    def plan(self, request, facts):
+        result = super().plan(request, facts)
+        plan = result.plan.model_copy(deep=True)
+        for day in plan.days:
+            day.meals = [
+                MealChoice(type="breakfast", restaurant_id="R002"),
+                MealChoice(type="lunch", restaurant_id="R007"),  # 193 元
+                MealChoice(type="dinner", restaurant_id="R005"),  # 90 元
+            ]
+        result.plan = plan
+        return result
+
+
 def test_api_fits_budget_and_reports_repair():
-    # 假规划器给的方案 811 元，预算 800：必须靠修复压进去
-    client = _client_with_fake()
+    client = _client_with(_PriceyPlanner())
     try:
         with client:
             response = client.post(
-                "/api/v1/trips", json=make_request(days=2, budget=800).model_dump(mode="json")
+                "/api/v1/trips", json=make_request(days=2, budget=860).model_dump(mode="json")
             )
     finally:
         app.dependency_overrides.clear()
@@ -285,7 +333,7 @@ def test_api_fits_budget_and_reports_repair():
     assert response.status_code == 200
     assert data["repair"]["applied"] is True
     assert data["repair"]["before"] > data["repair"]["after"]
-    assert data["budget"]["total"] <= 800
+    assert data["budget"]["total"] <= 860
     assert data["budget"]["over_budget"] == 0
     assert data["budget"]["total"] == sum(line["amount"] for line in data["budget"]["lines"])
     # Trace 里要能看到这一层，否则「省了多少」无从解释
@@ -293,13 +341,30 @@ def test_api_fits_budget_and_reports_repair():
     assert "压到" in body["message"]
 
 
+def test_api_reports_gap_honestly_when_nothing_left_to_cut():
+    """假规划器的方案已经是最省的组合：模拟真实情况——压不下去就报差额。"""
+    client = _client_with(FakePlanner())
+    try:
+        with client:
+            response = client.post(
+                "/api/v1/trips", json=make_request(days=2, budget=800).model_dump(mode="json")
+            )
+    finally:
+        app.dependency_overrides.clear()
+
+    data = response.json()["data"]
+    assert data["repair"]["applied"] is False
+    assert data["budget"]["over_budget"] > 0
+    assert data["repair"]["gap"] == data["budget"]["over_budget"]
+
+
 def test_api_flag_off_keeps_original_over_budget():
-    client = _client_with_fake()
+    client = _client_with(_PriceyPlanner())
     try:
         with client:
             response = client.post(
                 "/api/v1/trips",
-                json=make_request(days=2, budget=800, budget_repair=False).model_dump(mode="json"),
+                json=make_request(days=2, budget=860, budget_repair=False).model_dump(mode="json"),
             )
     finally:
         app.dependency_overrides.clear()

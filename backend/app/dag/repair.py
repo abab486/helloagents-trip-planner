@@ -97,6 +97,8 @@ def _cheaper_meal_candidates(
     """
     opportunities: list[tuple[int, int, int, str, int]] = []
     for day_index, day in enumerate(plan.days):
+        # 同一天里尽量避免两餐进同一家店：省钱不应该换来「午饭晚饭都吃面」的体验
+        used_ids = {meal.restaurant_id for meal in day.meals}
         for meal_index, meal in enumerate(day.meals):
             current = facts.restaurant_by_id(meal.restaurant_id)
             if current is None:
@@ -108,8 +110,12 @@ def _cheaper_meal_candidates(
                 and item.avg_price < current.avg_price
                 and item.area == current.area
             ]
-            if not pool:
+            # 只在当天还没用过的店里找；没有就放弃这一餐的降档。
+            # 早期版本这里退回到「不重复也无所谓」，结果午饭晚饭都成了宴春酒楼。
+            fresh = [item for item in pool if item.id not in used_ids]
+            if not fresh:
                 continue
+            pool = fresh
             best = min(pool, key=lambda item: (item.avg_price, item.id))
             saved = current.avg_price - best.avg_price
             detail = (
@@ -140,6 +146,9 @@ def _drop_attraction_candidate(
             if attraction.must_see or attraction_id in request.must_see_ids:
                 continue
             saved = attraction.ticket_price
+            # 免费景点删了也省不到钱，只会让行程变薄——这不是修复，是损失
+            if saved <= 0:
+                continue
             if best is None or saved > best[3]:
                 detail = (
                     f"{day.date} 去掉 {attraction.name}"
